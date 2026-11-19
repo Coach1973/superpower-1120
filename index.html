@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邀約是一種超能力｜1120 實戰訓練互動網頁｜大樹教練</title>
+<meta name="description" content="1120 邀約超能力訓練互動網頁：抗拒點 +1 即時統計、命運轉盤、金質導師轉椅、48 小時回訪 SOP、破解方案庫。課後回到這裡，就能看到大家的答案。">
+<meta property="og:title" content="邀約是一種超能力｜1120 實戰訓練">
+<meta property="og:description" content="被拒絕不可怕，先替對方算命才可怕。抗拒點 +1、命運轉盤、導師轉椅、48 小時回訪，四小時把開口練成超能力。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B1F3B; --ink-2:#2C3160; --paper:#FFF7E8; --paper-2:#FFEFD2; --card:#FFFFFF;
+  --flame:#E8452C; --flame-d:#C23218; --gold:#FFC233; --gold-l:#FFE3A3; --mint:#1E8E6E;
+  --muted:#5A5F7D; --line:#1B1F3B;
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",system-ui,sans-serif;
+  --r:14px; --sh:6px 6px 0 var(--ink); --sh-s:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:22px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:22px;line-height:1.7;
+  background-image:radial-gradient(rgba(232,69,44,.10) 1.4px,transparent 1.6px);background-size:22px 22px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:20px;color:inherit}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);padding:12px 18px;z-index:99;font-weight:700}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.nobr{white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);border-bottom:4px solid var(--gold)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.brand{font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--gold)}
+.topnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{font-size:20px;text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:.85}
+.topnav a:hover,.topnav a.on{background:var(--gold);color:var(--ink);opacity:1}
+.mode-tag{font-size:20px;padding:4px 12px;border-radius:999px;border:2px solid var(--paper);white-space:nowrap}
+.mode-tag.live{background:var(--mint);border-color:var(--mint)}
+.mode-tag.live::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#B9FFD9;margin-right:8px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:6px solid var(--ink);cursor:crosshair}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:84px;min-height:min(92vh,900px)}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.kicker::before{content:"";width:42px;height:3px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(56px,8.2vw,124px);line-height:1.08;letter-spacing:-.01em;margin:18px 0 22px}
+.hero h1 .pow{position:relative;display:inline-block;color:var(--ink);padding:0 .12em;z-index:0}
+.hero h1 .pow::before{content:"";position:absolute;inset:.06em -.04em;background:var(--gold);transform:skew(-8deg) rotate(-2deg);z-index:-1;box-shadow:8px 8px 0 var(--flame)}
+.hero .lead{font-size:clamp(22px,2.1vw,28px);max-width:30em;opacity:.95;margin:0 0 28px}
+.hero .lead strong{color:var(--gold)}
+.meta-row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 30px}
+.meta-row span{font-size:20px;border:2px solid rgba(255,247,232,.5);padding:6px 14px;border-radius:999px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:21px;min-height:56px;padding:10px 24px;border-radius:12px;border:3px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:var(--sh-s);transition:transform .12s,box-shadow .12s,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.fire{background:var(--flame);color:#fff}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:4px 4px 0 var(--gold)}
+.btn.sm{min-height:46px;font-size:20px;padding:6px 16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.hero-art{position:relative}
+.hero-art img{border:5px solid var(--paper);border-radius:6px;box-shadow:12px 12px 0 var(--flame);aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-art .bubble{position:absolute;left:-36px;bottom:34px;background:var(--paper);color:var(--ink);font-weight:900;font-family:var(--serif);font-size:24px;padding:12px 18px;border:4px solid var(--ink);border-radius:18px;box-shadow:var(--sh-s);transform:rotate(-4deg)}
+.unleash{margin-top:22px;font-size:20px;opacity:.85}
+.hero-quick{position:relative;background:var(--gold);color:var(--ink);border-top:4px solid var(--ink)}
+.hero-quick .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-top:16px;padding-bottom:16px}
+.hero-quick b{font-family:var(--serif);font-size:24px;margin-right:6px}
+
+/* ---------- sections ---------- */
+section.sec{padding:96px 0;position:relative;scroll-margin-top:70px}
+section.sec.alt{background:var(--paper-2)}
+section.sec.dark{background:var(--ink);color:var(--paper)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;margin-bottom:44px}
+.sec-num{font-family:var(--serif);font-weight:900;font-size:clamp(84px,10vw,150px);line-height:.8;color:var(--flame);-webkit-text-stroke:3px var(--ink);grid-row:span 2}
+.dark .sec-num{-webkit-text-stroke:3px var(--paper)}
+.sec-kicker{font-size:20px;font-weight:700;letter-spacing:.14em;color:var(--flame-d)}
+.dark .sec-kicker{color:var(--gold)}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(38px,4.6vw,64px);line-height:1.15;margin:0;letter-spacing:-.005em}
+.sec-intro{font-size:23px;max-width:46em;margin:-18px 0 40px;color:var(--ink-2)}
+.dark .sec-intro{color:#E9E3D3}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:28px}
+.dark .panel{color:var(--ink)}
+.chip{display:inline-block;font-size:20px;font-weight:700;padding:2px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--paper)}
+.note{font-size:20px;color:var(--muted)}
+.dark .note{color:#CFC8B6}
+figure.slot{margin:0}
+figure.slot img{border:4px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);width:100%;object-fit:cover}
+figure.slot figcaption{font-size:20px;color:var(--muted);margin-top:10px}
+
+/* stats roller ⑨ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
+.stat{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh-s)}
+.stat .n{font-family:var(--serif);font-weight:900;font-size:64px;line-height:1;display:flex;color:var(--flame)}
+.stat .n small{font-size:30px;align-self:flex-end;margin-left:4px;color:var(--ink)}
+.stat p{margin:8px 0 0;font-size:20px;line-height:1.5}
+.roll{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.roll span{display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.roll span i{display:block;font-style:normal;height:1em}
+
+/* agenda */
+.agenda{display:grid;grid-template-columns:1fr;gap:0;border-left:6px solid var(--ink);margin-left:12px}
+.ag{position:relative;display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:start;padding:18px 0 18px 30px;border-bottom:2px dashed rgba(27,31,59,.25)}
+.ag::before{content:"";position:absolute;left:-15px;top:28px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:5px solid var(--ink)}
+.ag.now::before{background:var(--flame);box-shadow:0 0 0 8px rgba(232,69,44,.25)}
+.ag.done{opacity:.55}
+.ag time{font-family:var(--serif);font-weight:900;font-size:26px}
+.ag h3{margin:0;font-size:25px;line-height:1.4}
+.ag p{margin:4px 0 0;font-size:20px;color:var(--ink-2)}
+.ag a.go{font-size:20px;font-weight:700;white-space:nowrap}
+.ag .nowtag{display:none;background:var(--flame);color:#fff;font-size:20px;font-weight:700;padding:0 10px;border-radius:6px;margin-left:8px}
+.ag.now .nowtag{display:inline-block}
+
+/* three needs */
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.flip{perspective:1200px;min-height:300px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;min-height:300px;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:26px;display:flex;flex-direction:column}
+.face.front{background:var(--card)}
+.face.back{background:var(--ink);color:var(--paper);transform:rotateY(180deg)}
+.face .big{font-family:var(--serif);font-weight:900;font-size:56px;line-height:1.1;color:var(--flame)}
+.face h3{font-size:28px;margin:8px 0 6px}
+.face p{font-size:21px;margin:0}
+.face .hint{margin-top:auto;font-size:20px;color:var(--muted)}
+.face.back .hint{color:var(--gold)}
+
+/* assumption lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.persona-pick{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+.pp{border:3px solid var(--ink);background:var(--paper);border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700}
+.pp[aria-pressed=true]{background:var(--ink);color:var(--gold)}
+.crystal{position:relative;background:radial-gradient(circle at 50% 40%,#3A3F78,#14172E 70%);color:var(--paper);border-radius:var(--r);border:3px solid var(--ink);padding:26px;min-height:300px}
+.crystal h4{margin:0 0 10px;font-size:22px;color:var(--gold)}
+.thought{background:rgba(255,247,232,.1);border:2px dashed rgba(255,247,232,.5);border-radius:14px;padding:10px 16px;margin:10px 0;font-size:21px;opacity:0;transform:translateY(8px);transition:.4s}
+.thought.in{opacity:1;transform:none}
+.reveal{margin-top:14px;background:var(--gold);color:var(--ink);border-radius:14px;padding:14px 18px;font-weight:700;display:none}
+.reveal.in{display:block;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.poll{margin-top:18px}
+.poll .opt{display:flex;align-items:center;gap:14px;margin:10px 0}
+.poll .opt button{flex:0 0 auto}
+.bar{position:relative;flex:1;height:44px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--flame);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar i.g{background:var(--gold)}
+.bar b{position:relative;display:flex;align-items:center;height:100%;padding:0 12px;font-size:20px;z-index:1}
+/* scale */
+.scale-box{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:center}
+.scale{position:relative;height:330px}
+.beam{position:absolute;left:8%;right:8%;top:110px;height:12px;background:var(--ink);border-radius:6px;transform-origin:50% 50%;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.pan{position:absolute;top:6px;width:42%;min-height:96px;border:3px solid var(--ink);border-top:none;border-radius:0 0 90px 90px;background:var(--paper);padding:16px 10px 12px;text-align:center;font-size:20px;font-weight:700}
+.pan.l{left:-4%}.pan.r{right:-4%}
+.pan small{display:block;font-weight:400;font-size:20px}
+.post{position:absolute;left:50%;top:116px;width:14px;height:180px;margin-left:-7px;background:var(--ink)}
+.base{position:absolute;left:50%;bottom:16px;width:200px;height:20px;margin-left:-100px;background:var(--ink);border-radius:10px}
+.receiver{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:22px;transition:box-shadow .4s,background .4s}
+.receiver.red{box-shadow:0 0 0 12px rgba(232,69,44,.35),0 0 40px 10px rgba(232,69,44,.6);background:#FFD9D1}
+.receiver.gold{box-shadow:0 0 0 12px rgba(255,194,51,.45),0 0 50px 16px rgba(255,194,51,.8);background:#FFF0C2}
+.sc-card{font-size:22px;font-weight:700;line-height:1.55;min-height:160px}
+.sc-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.sc-fb{margin-top:14px;font-size:21px;min-height:2em}
+.meter{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:20px}
+.meter .bar{height:30px}
+
+/* objection court */
+.court-grid{display:grid;grid-template-columns:1fr 400px;gap:30px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.filters button{border:3px solid var(--ink);background:var(--card);padding:4px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--gold)}
+.objs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.obj{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh-s);display:flex;flex-direction:column;gap:8px;transition:transform .15s,background .2s}
+.obj.marked{background:#FFF0C2;transform:rotate(-.6deg)}
+.obj .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.obj h3{margin:0;font-size:24px;line-height:1.4}
+.obj .say{font-size:20px;color:var(--ink-2);margin:0}
+.obj .row{display:flex;align-items:center;gap:10px;margin-top:auto;flex-wrap:wrap}
+.plus{border:3px solid var(--ink);background:var(--paper);border-radius:12px;padding:4px 16px;font-weight:900;cursor:pointer;min-height:48px}
+.obj.marked .plus{background:var(--flame);color:#fff}
+.cnt{font-family:var(--serif);font-weight:900;font-size:26px;color:var(--flame-d)}
+.cnt small{font-family:var(--sans);font-size:20px;font-weight:500;color:var(--muted)}
+.peek{background:none;border:none;text-decoration:underline;cursor:pointer;font-weight:700;padding:4px 0;margin-left:auto}
+.obj .ans{display:none;border-top:2px dashed var(--ink);padding-top:10px;font-size:20px}
+.obj.open .ans{display:block}
+.obj .ans p{margin:4px 0}
+.obj .ans b{color:var(--flame-d)}
+.obj.custom{border-style:dashed}
+.c-time{background:#FFE1D9}.c-cost{background:#FFF0C2}.c-need{background:#DDF3EA}.c-trust{background:#E2E5FF}.c-rule{background:#F3E1FF}.c-mind{background:#FFE6F0}.c-custom{background:#EEE}
+.submitbar{position:sticky;bottom:12px;z-index:30;margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--ink);color:var(--paper);border-radius:var(--r);padding:12px 18px;border:3px solid var(--gold)}
+.submitbar .msg{font-size:20px;flex:1;min-width:220px}
+.submitbar .msg.warn{color:var(--gold);font-weight:700}
+.board{position:sticky;top:90px}
+.board h3{margin:0 0 4px;font-size:26px;font-family:var(--serif)}
+.lb{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.lb li{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center}
+.lb .rk{font-family:var(--serif);font-weight:900;font-size:24px;text-align:center}
+.lb .bar{height:auto;min-height:44px}
+.lb .bar b{justify-content:space-between;gap:8px;line-height:1.3;padding:6px 10px}
+.addbox{margin-top:22px;display:grid;gap:12px}
+.addbox label{font-weight:700;font-size:20px}
+.field{width:100%;border:3px solid var(--ink);border-radius:10px;padding:10px 14px;background:var(--card);min-height:52px}
+textarea.field{min-height:110px;resize:vertical}
+.err{color:var(--flame-d);font-size:20px;min-height:1.4em;margin:0}
+
+/* wheel */
+.wheel-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.wheel-stage{position:relative;aspect-ratio:1;max-width:620px;margin:0 auto;width:100%}
+#wheel{width:100%;height:100%;display:block;filter:drop-shadow(8px 8px 0 var(--ink))}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:52px solid var(--flame);filter:drop-shadow(0 3px 0 var(--ink))}
+.hub{position:absolute;left:50%;top:50%;width:26%;height:26%;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);border:5px solid var(--ink);font-family:var(--serif);font-weight:900;font-size:clamp(24px,3vw,36px);cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.hub:active{transform:translate(-50%,-50%) scale(.95)}
+.src-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.src-tabs button{border:3px solid var(--ink);background:var(--card);padding:6px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+.src-tabs button[aria-pressed=true]{background:var(--flame);color:#fff}
+.wopts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0}
+.wopts label{display:flex;align-items:center;gap:8px;font-size:20px}
+.wopts input[type=number]{width:96px}
+.result{min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.result .lbl{font-size:20px;color:var(--muted)}
+.result .val{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4vw,52px);line-height:1.2;color:var(--flame-d)}
+.history{font-size:20px;color:var(--ink-2);margin-top:6px}
+.ext-links{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.ext{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:12px;box-shadow:var(--sh-s)}
+.ext img{width:110px;height:76px;object-fit:cover;border-radius:8px;border:2px solid var(--ink)}
+.ext b{display:block;font-size:21px}
+.ext span{font-size:20px;color:var(--muted)}
+/* scoreboard */
+.score{margin-top:28px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.team{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh-s)}
+.team.lead{background:#FFF0C2}
+.team input{border:none;border-bottom:2px dashed var(--ink);background:transparent;font-weight:900;font-size:22px;width:100%}
+.team .pts{font-family:var(--serif);font-weight:900;font-size:52px;line-height:1.1;color:var(--flame)}
+.team .pb{display:flex;gap:8px}
+.team .pb button{flex:1;border:3px solid var(--ink);border-radius:10px;background:var(--paper);font-weight:900;cursor:pointer;min-height:46px}
+/* timer */
+.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.tdisp{font-family:var(--serif);font-weight:900;font-size:64px;line-height:1;min-width:3.2em;font-variant-numeric:tabular-nums}
+.tdisp.warn{color:var(--flame)}
+
+/* personas */
+.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pc{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh-s);padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .3s}
+.pc.hit{transform:scale(1.03) rotate(-1deg);background:#FFF0C2;box-shadow:0 0 0 6px var(--flame),var(--sh)}
+.pc .role{font-family:var(--serif);font-weight:900;font-size:27px;line-height:1.3}
+.pc .line{font-size:21px;background:var(--paper);border:2px solid var(--ink);border-radius:14px 14px 14px 2px;padding:8px 12px}
+.pc details{font-size:20px}
+.pc summary{cursor:pointer;font-weight:700;color:var(--flame-d)}
+.peer{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.cloud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:120px}
+.cloud span{border:2px solid var(--ink);border-radius:999px;padding:2px 14px;background:var(--paper);font-weight:700;transition:.3s}
+.cloud span.hit{background:var(--flame);color:#fff;transform:scale(1.15)}
+.two-q{display:grid;gap:12px;margin-top:14px}
+.two-q div{border:3px solid var(--ink);border-radius:12px;padding:12px 16px;background:var(--paper);font-size:21px}
+
+/* mentors */
+.chairs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:10px 0 28px}
+.chair{display:block;width:100%;perspective:900px;background:none;border:none;padding:0;cursor:pointer;text-align:center}
+.chair-in{position:relative;height:250px;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.chair.on .chair-in{transform:rotateY(180deg)}
+.chair .side{position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--paper);border-radius:22px 22px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.chair .back{background:repeating-linear-gradient(90deg,#B3261E 0 18px,#9B1E17 18px 36px)}
+.chair .back b{font-family:var(--serif);font-size:30px;color:var(--paper)}
+.chair .front{background:var(--gold);color:var(--ink);transform:rotateY(180deg);box-shadow:0 0 50px 12px rgba(255,194,51,.7)}
+.chair .front b{font-family:var(--serif);font-size:36px}
+.chair .front span{font-size:20px;font-weight:700}
+.chair .nm{display:block;margin-top:12px;font-size:21px;color:var(--paper)}
+.chair .nm input{background:transparent;border:none;border-bottom:2px dashed var(--gold);color:var(--paper);text-align:center;width:80%}
+.criteria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.criteria label{display:flex;gap:10px;align-items:flex-start;background:rgba(255,247,232,.08);border:2px solid rgba(255,247,232,.4);border-radius:12px;padding:12px;font-size:20px;cursor:pointer}
+.criteria input{width:24px;height:24px;margin-top:4px;accent-color:var(--gold)}
+
+/* relay */
+.relay{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:3px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.relay > div{padding:24px;background:var(--card);border-right:3px solid var(--ink)}
+.relay > div:last-child{border-right:none}
+.relay .st{font-size:20px;font-weight:700;color:var(--flame-d)}
+.relay h3{font-family:var(--serif);font-size:32px;margin:4px 0 8px}
+.relay p{font-size:21px;margin:0}
+.relay .on{background:var(--ink);color:var(--paper)}
+.relay .on .st{color:var(--gold)}
+.sop{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:start}
+.call{background:var(--ink);color:var(--paper);border-radius:var(--r);border:3px solid var(--ink);padding:24px;box-shadow:var(--sh)}
+.call .clock{font-family:var(--serif);font-weight:900;font-size:58px;color:var(--gold);font-variant-numeric:tabular-nums}
+.ctrack{height:16px;background:rgba(255,247,232,.15);border-radius:8px;overflow:hidden;margin:8px 0 16px}
+.ctrack i{display:block;height:100%;width:0;background:var(--gold)}
+.cstep{border-left:5px solid rgba(255,247,232,.25);padding:6px 0 6px 14px;margin:8px 0;opacity:.6;transition:.3s}
+.cstep.on{border-color:var(--gold);opacity:1;background:rgba(255,194,51,.1)}
+.cstep b{display:block;font-size:20px;color:var(--gold)}
+.cstep q{font-size:21px}
+.acc details{background:var(--card);border:3px solid var(--ink);border-radius:12px;margin:0 0 12px;box-shadow:var(--sh-s)}
+.acc summary{cursor:pointer;padding:14px 18px;font-weight:900;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.acc summary::after{content:"＋";color:var(--flame)}
+.acc details[open] summary::after{content:"－"}
+.acc .body{padding:0 18px 16px;font-size:21px}
+.tip{margin-top:22px;background:#FFF0C2;border:3px solid var(--ink);border-radius:var(--r);padding:18px 22px}
+
+/* bank */
+.bank-grid{display:grid;grid-template-columns:420px 1fr;gap:30px;align-items:start}
+.bank-tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.bank-tools .field{flex:1;min-width:220px}
+.sols{display:grid;gap:16px}
+.sol{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh-s)}
+.sol .q{font-size:20px;font-weight:700;color:var(--flame-d)}
+.sol .they{font-size:21px;margin:6px 0;color:var(--ink-2)}
+.sol .how{font-size:22px;margin:6px 0;white-space:pre-wrap}
+.sol .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:20px;color:var(--muted)}
+.like{border:3px solid var(--ink);background:var(--paper);border-radius:10px;padding:2px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.like.on{background:var(--gold)}
+.empty{border:3px dashed var(--ink);border-radius:var(--r);padding:28px;text-align:center;font-size:21px}
+
+/* song */
+.song{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.lyric{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:26px 30px;font-size:22px;white-space:pre-line;line-height:1.85}
+.lyric h3{font-family:var(--serif);font-size:32px;margin:0 0 10px;white-space:normal}
+.lyric .ch{color:var(--flame-d);font-weight:700}
+
+/* games */
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.game{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh-s);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .15s}
+.game:hover{transform:translate(-3px,-3px)}
+.game img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:3px solid var(--ink);width:100%}
+.game div{padding:14px 16px}
+.game b{font-size:23px;display:block;line-height:1.35}
+.game span{font-size:20px;color:var(--muted)}
+
+/* echoes */
+.echo-grid{display:grid;grid-template-columns:400px 1fr;gap:30px;align-items:start}
+.echoes{columns:2;column-gap:16px}
+.echo{break-inside:avoid;background:var(--gold-l);border:3px solid var(--ink);border-radius:4px;padding:14px 16px;margin:0 0 16px;font-size:21px;box-shadow:var(--sh-s)}
+.echo:nth-child(3n+2){background:#FFE1D9;transform:rotate(.8deg)}
+.echo:nth-child(3n){background:#DDF3EA;transform:rotate(-.6deg)}
+.echo small{display:block;font-size:20px;color:var(--muted)}
+.qr{display:flex;gap:18px;align-items:center;margin-top:20px}
+.qr img{width:150px;height:150px;border:3px solid var(--ink);background:#fff;padding:6px}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:56px 0 110px;border-top:6px solid var(--gold)}
+footer .big{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4vw,52px);line-height:1.25;margin:0 0 24px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:20px}
+footer a{color:var(--gold)}
+
+/* host dock */
+.dock{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.dock-panel{display:none;background:var(--ink);color:var(--paper);border:3px solid var(--gold);border-radius:var(--r);padding:16px;width:320px;box-shadow:6px 6px 0 rgba(0,0,0,.3)}
+.dock.open .dock-panel{display:grid;gap:10px}
+.dock-panel a,.dock-panel button{display:block;text-align:left;color:var(--paper);background:rgba(255,247,232,.08);border:2px solid rgba(255,247,232,.3);border-radius:10px;padding:8px 12px;text-decoration:none;cursor:pointer;font-size:20px}
+.dock-panel a:hover,.dock-panel button:hover{background:var(--gold);color:var(--ink)}
+.dock-btn{width:70px;height:70px;border-radius:50%;background:var(--flame);color:#fff;border:4px solid var(--ink);font-weight:900;font-size:20px;cursor:pointer;box-shadow:var(--sh-s);line-height:1.1}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:14px}
+.dots a{position:relative;display:block;width:14px;height:14px;border-radius:999px;background:var(--paper);border:3px solid var(--ink);transition:height .3s,background .3s}
+.dots a.on{height:40px;background:var(--flame)}
+.dots a span{position:absolute;right:26px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--paper);font-size:20px;padding:2px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.dots a:hover span,.dots a:focus span{opacity:1}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--ink);color:var(--paper);border:3px solid var(--gold);padding:10px 22px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* overlay: result + projector */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(27,31,59,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.overlay.show{display:flex}
+.ov-card{background:var(--paper);border:5px solid var(--ink);border-radius:20px;box-shadow:12px 12px 0 var(--flame);padding:36px 40px;max-width:900px;width:100%;text-align:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.ov-card .lbl{font-size:22px;color:var(--muted)}
+.ov-card .val{font-family:var(--serif);font-weight:900;font-size:clamp(44px,7vw,92px);line-height:1.15;color:var(--flame-d);margin:10px 0 18px}
+.ov-card .sub{font-size:23px;margin-bottom:20px}
+.proj{background:var(--ink);color:var(--paper);max-width:1400px;width:100%;max-height:94vh;overflow:auto;border:4px solid var(--gold);border-radius:20px;padding:30px 40px}
+.proj h3{font-family:var(--serif);font-size:44px;margin:0 0 6px}
+.proj .lb .bar{min-height:58px;border-color:var(--paper)}
+.proj .lb .bar b{font-size:26px;color:var(--ink)}
+.proj .lb .rk{font-size:34px;color:var(--gold)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+
+/* text rise ⑪ (only when JS sets .fx) */
+.fx .rise{opacity:0;transform:translateY(28px);transition:opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1)}
+.fx .rise.up{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .court-grid,.bank-grid,.echo-grid,.wheel-grid,.lab,.scale-box,.sop,.song,.peer{grid-template-columns:1fr}
+  .board{position:static}
+  .games{grid-template-columns:repeat(2,1fr)}
+  .personas{grid-template-columns:repeat(2,1fr)}
+  .criteria{grid-template-columns:repeat(2,1fr)}
+  .dots{display:none}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero .wrap{grid-template-columns:1fr;padding-top:44px;min-height:auto}
+  .hero-art{max-width:360px}
+  .hero-art .bubble{left:-8px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .needs,.objs,.personas,.games,.relay,.chairs,.ext-links,.criteria{grid-template-columns:1fr}
+  .relay > div{border-right:none;border-bottom:3px solid var(--ink)}
+  .chairs .chair-in{height:180px}
+  .ag{grid-template-columns:1fr;gap:4px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-num{grid-row:auto;font-size:84px}
+  section.sec{padding:68px 0}
+  .echoes{columns:1}
+  .brand{font-size:21px}
+  .mode-tag{display:none}
+  .dock-panel{width:calc(100vw - 32px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .fx .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#court">跳到抗拒點 +1</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">邀約<b>超能力</b></a>
+    <nav class="topnav" aria-label="章節">
+      <a href="#map">課程地圖</a><a href="#belief">你的假設</a><a href="#court">抗拒點 +1</a><a href="#wheel-sec">命運轉盤</a><a href="#roles">角色挑戰</a><a href="#mentor">導師轉椅</a><a href="#callback">諮詢與回訪</a><a href="#bank">破解方案庫</a><a href="#song">信念之歌</a><a href="#games">回家練功</a><a href="#echo">心得牆</a>
+    </nav>
+    <span class="mode-tag" id="modeTag">連線中…</span>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="開場">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="kicker">1120 實戰訓練・四小時</span>
+      <h1 class="balance">邀約，是一種<span class="pow">超能力</span>。</h1>
+      <p class="lead">對方還沒拒絕你，你就先替他<strong>算好命</strong>了嗎？今天不背話術，<strong>一招破萬招</strong>：先把信念對齊，再把每一句「太貴、太早、沒時間」變成你開口的底氣。</p>
+      <div class="meta-row"><span>11 月 20 日 13:00–17:00</span><span>台南・米蘭時尚造型</span><span>主講 大樹教練</span></div>
+      <div class="cta-row">
+        <a class="btn fire" href="#court">我也被拒絕過，去 +1</a>
+        <a class="btn ghost" href="#wheel-sec">轉命運轉盤</a>
+      </div>
+      <p class="unleash" id="unleashHint">背景飄著的，是你聽過的拒絕。點一下畫面，把它們變成星星。</p>
+    </div>
+    <div class="hero-art">
+      <img data-slot="IMG-001" src="img/img-001.svg" alt="一位創業者站在人群前自信開口邀約，身後是一張由人脈連線組成的發光網" width="800" height="1000">
+      <span class="bubble">「我是來送機會的。」</span>
+    </div>
+  </div>
+  <div class="hero-quick">
+    <div class="wrap">
+      <b>手機在手，現在就能動：</b>
+      <a class="btn sm" href="#court">+1 我的拒絕理由</a>
+      <a class="btn sm" href="#addReason">新增沒列到的</a>
+      <a class="btn sm" href="#bank">寫下破解方法</a>
+      <a class="btn sm" href="#echo">貼一句心得</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 MAP ================= -->
+<section class="sec" id="map" data-dot="課程地圖">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">01</div><div class="sec-kicker">今天的四小時</div><h2 class="rise">小組競賽、分數、交叉演練，一場比一場熱。</h2></div>
+    <div class="stats" aria-label="今天的數字">
+      <div class="stat"><div class="n" data-roll="4"><span class="rv">4</span></div><p>小時實戰，沒有簡報，全靠這一頁</p></div>
+      <div class="stat"><div class="n" data-roll="20"><span class="rv">20</span></div><p>個常見拒絕理由，等你 +1</p></div>
+      <div class="stat"><div class="n" data-roll="3"><span class="rv">3</span></div><p>件創業剛需：客戶、人才、伯樂</p></div>
+      <div class="stat"><div class="n" data-roll="48"><span class="rv">48</span><small>h</small></div><p>小時內的回訪電話，決定轉換</p></div>
+    </div>
+    <div class="panel" style="margin-top:40px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px">
+        <h3 style="margin:0;font-size:28px;font-family:var(--serif)">流程表</h3>
+        <span class="note" id="nowNote">課程當天，進行中的環節會自動亮起。</span>
+      </div>
+      <div class="agenda" id="agenda"></div>
+      <p class="note" style="margin-top:14px">時間為規劃參考，實際以教練現場安排為準。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 NEEDS ================= -->
+<section class="sec alt" id="needs">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">02</div><div class="sec-kicker">萬法不離其宗</div><h2 class="rise">創業的人，一定需要這三件事。</h2></div>
+    <p class="sec-intro">你邀請的不是「來開會」，是把對方最缺的三樣東西送到他面前。點卡片翻面，看這三件事為什麼別人自己找不到。</p>
+    <figure class="slot"><img data-slot="IMG-002" src="img/img-002.svg" alt="三個場景並排：老闆認識新客戶、互補專業的夥伴握手、一位長輩伯樂為年輕創業者指路" width="1600" height="900" style="aspect-ratio:16/9"></figure>
+    <div class="needs">
+      <button class="flip" type="button" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><div class="big">客戶</div><h3>顧客不會買他不知道的產品</h3><p>專業再好，沒人知道就等於不存在。</p><span class="hint">點我翻面 ↻</span></div>
+        <div class="face back"><h3>每週一座商機展示中心</h3><p>一次被幾十位在地老闆聽見，比自己一家一家拜訪快太多。</p><span class="hint">這就是你邀請的理由</span></div>
+      </div></button>
+      <button class="flip" type="button" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><div class="big">人才</div><h3>沒有團隊，什麼都不會升級</h3><p>一個人的能力就在那裡，案子再大也做不到。</p><span class="hint">點我翻面 ↻</span></div>
+        <div class="face back"><h3>不用養的外部智囊</h3><p>律師、會計師、行銷、工程，跨界夥伴就是你的正規軍。</p><span class="hint">這就是你邀請的理由</span></div>
+      </div></button>
+      <button class="flip" type="button" aria-pressed="false"><div class="flip-in">
+        <div class="face front"><div class="big">伯樂</div><h3>給動力、給支持、給投資的人</h3><p>突破瓶頸，靠的常常是一位貴人。</p><span class="hint">點我翻面 ↻</span></div>
+        <div class="face back"><h3>這些人，都在別人的圈子裡</h3><p>深度引薦，讓你碰得到原本碰不到的人。</p><span class="hint">這就是你邀請的理由</span></div>
+      </div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 BELIEF ================= -->
+<section class="sec" id="belief" data-dot="你的假設">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">03</div><div class="sec-kicker">你的假設對了嗎？</div><h2 class="rise">對方沒拒絕你，是你先拒絕了自己。</h2></div>
+    <p class="sec-intro">被拒絕的理由是真的存在，因為大家出去都會被拒絕。但收集了太多拒絕之後，我們開始<b>倒因為果</b>：還沒開口，就先替對方說「他太忙、他起不來、他不需要」。見招拆招太被動，信念對了，才能<b>以不動應萬動</b>。</p>
+    <div class="lab">
+      <div>
+        <figure class="slot"><img data-slot="IMG-003" src="img/img-003.svg" alt="一個人對著水晶球自言自語，球裡浮現「他一定很忙」，而電話那頭的人其實正微笑等待" width="1200" height="900" style="aspect-ratio:4/3"></figure>
+        <div class="panel poll" style="margin-top:24px">
+          <h3 style="margin:0 0 4px;font-size:25px">全場調查：上一次你沒有開口，是因為……</h3>
+          <p class="note" style="margin:0 0 6px">選一個，按下就計入。可以改選。</p>
+          <div id="causePoll"></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0;font-size:27px;font-family:var(--serif)">算命機：選一位你想邀約的人</h3>
+        <div class="persona-pick" id="fortunePick" role="group" aria-label="選擇邀約對象"></div>
+        <div class="crystal" aria-live="polite">
+          <h4>你腦中的劇本</h4>
+          <div id="thoughts"><p class="thought in">先選一位對象，看看你會替他算出什麼命。</p></div>
+          <button class="btn gold sm" id="callBtn" type="button" style="margin-top:10px" disabled>好，真的打電話問問看</button>
+          <div class="reveal" id="truth"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-box">
+      <div class="panel">
+        <h3 style="margin:0 0 6px;font-size:27px;font-family:var(--serif)">好消息，還是壞消息？</h3>
+        <p class="note" style="margin:0 0 14px">同樣是一通邀約電話，對方心裡是「被打擾」還是「有好事」？判斷這一句，看天秤往哪邊倒。</p>
+        <div class="sc-card" id="scCard"></div>
+        <div class="sc-btns"><button class="btn gold" type="button" data-ans="good">好消息：在給予</button><button class="btn" type="button" data-ans="bad">壞消息：在索取</button></div>
+        <div class="sc-fb" id="scFb" aria-live="polite"></div>
+        <div class="meter"><span>對方意願</span><div class="bar"><i class="g" id="willBar" style="width:50%"></i><b id="willTxt">50%</b></div></div>
+        <button class="btn sm" id="scNext" type="button" style="margin-top:12px">下一句 →</button>
+      </div>
+      <div class="scale" aria-hidden="true">
+        <div class="post"></div><div class="base"></div>
+        <div class="beam" id="beam">
+          <div class="pan l">壞消息<small>索取：<span id="badN">0</span></small></div>
+          <div class="pan r">好消息<small>給予：<span id="goodN">0</span></small></div>
+        </div>
+        <div class="receiver" id="receiver">對方</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 COURT ================= -->
+<section class="sec alt" id="court" data-dot="抗拒點 +1">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">04</div><div class="sec-kicker">抗拒點審判庭・現場 +1</div><h2 class="rise">你被這樣拒絕過嗎？我也是，+1。</h2></div>
+    <p class="sec-intro">不只 BNI，只要你是主動開口的人，就一定聽過這些話。勾選你遇過的（可多選），按「送出」就計入全場統計。沒有你遇過的？到最下面<b>新增</b>。每張卡的破解方向先別偷看，等小組回答完再揭曉。</p>
+    <div class="court-grid">
+      <div>
+        <div class="filters" id="filters" role="group" aria-label="依分類篩選"></div>
+        <div class="objs" id="objs"></div>
+        <div class="submitbar">
+          <span class="msg" id="objMsg">勾選你遇過的理由，再按「送出」</span>
+          <button class="btn gold sm" id="objSubmit" type="button" disabled>送出我的 +1</button>
+        </div>
+        <div class="panel addbox" id="addReason">
+          <h3 style="margin:0;font-size:26px;font-family:var(--serif)">我遇過的，上面沒有</h3>
+          <label for="newReason">對方是怎麼拒絕你的？</label>
+          <input class="field" id="newReason" maxlength="40" placeholder="例：我要先問我太太">
+          <label for="newCat">比較像哪一類</label>
+          <select class="field" id="newCat"></select>
+          <p class="err" id="newErr" role="alert"></p>
+          <button class="btn fire" id="addBtn" type="button">新增到審判庭</button>
+        </div>
+      </div>
+      <aside class="board panel" aria-label="即時排行">
+        <h3>全場最痛 Top 10</h3>
+        <p class="note" style="margin:0" id="boardMeta">等第一位送出…</p>
+        <ol class="lb" id="board"></ol>
+        <button class="btn sm" id="projBtn" type="button" style="margin-top:18px;width:100%">投影到大螢幕</button>
+        <figure class="slot" style="margin-top:22px"><img data-slot="IMG-004" src="img/img-004.svg" alt="全場學員舉起手機和手，頭上飄著 +1 的泡泡，大螢幕長條圖正在上升" width="1200" height="900" style="aspect-ratio:4/3"></figure>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 WHEEL ================= -->
+<section class="sec" id="wheel-sec" data-dot="命運轉盤">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">05</div><div class="sec-kicker">命運轉盤・小組協力</div><h2 class="rise">轉到哪一組，哪一組就上場。</h2></div>
+    <p class="sec-intro">先抽題、再抽組。被抽中的小組有 90 秒回答，答完其他組可以補充，全場一起拼出最好的答案。答得好，加分還有獎品。</p>
+    <div class="wheel-grid">
+      <div>
+        <div class="src-tabs" id="srcTabs" role="group" aria-label="轉盤內容">
+          <button type="button" data-src="groups" aria-pressed="true">抽小組</button>
+          <button type="button" data-src="objs" aria-pressed="false">抽題目</button>
+          <button type="button" data-src="roles" aria-pressed="false">抽角色</button>
+          <button type="button" data-src="jobs" aria-pressed="false">抽現場行業</button>
+        </div>
+        <div class="wheel-stage">
+          <canvas id="wheel" width="1000" height="1000" aria-label="命運轉盤"></canvas>
+          <div class="pointer"></div>
+          <button class="hub" id="spinBtn" type="button">轉！</button>
+        </div>
+      </div>
+      <div>
+        <figure class="slot"><img data-slot="IMG-005" src="img/img-005.svg" alt="幾組學員圍著一個彩色大轉盤歡呼，指針即將停下" width="1200" height="900" style="aspect-ratio:4/3"></figure>
+        <div class="panel result" style="margin-top:22px" aria-live="polite">
+          <span class="lbl" id="resLbl">轉盤結果</span>
+          <span class="val" id="resVal">按中間的「轉！」</span>
+          <span class="history" id="resHist"></span>
+        </div>
+        <div class="wopts">
+          <label>小組數 <input class="field" type="number" id="groupN" min="2" max="16" value="6"></label>
+          <label><input type="checkbox" id="noRepeat" style="width:24px;height:24px" checked> 抽過的不再出現</label>
+          <button class="btn sm" id="resetWheel" type="button">重置轉盤</button>
+          <button class="btn sm" id="sndBtn" type="button" aria-pressed="true">音效：開</button>
+        </div>
+        <div class="timer">
+          <span class="tdisp" id="tdisp">1:30</span>
+          <button class="btn fire sm" id="tStart" type="button">開始 90 秒</button>
+          <button class="btn sm" id="t3" type="button">3 分鐘</button>
+          <button class="btn sm" id="tReset" type="button">歸零</button>
+        </div>
+      </div>
+    </div>
+    <div class="ext-links">
+      <a class="ext" href="https://event.bymyway.com/wheel" target="_blank" rel="noopener"><img src="img/g-super.webp" alt="" width="110" height="76"><div><b>教練抽獎轉盤系統 ↗</b><span>抽上台、抽獎品，另開視窗</span></div></a>
+      <a class="ext" href="https://event.bymyway.com/qr/wheel-print.html" target="_blank" rel="noopener"><img src="img/g-qr.webp" alt="" width="110" height="76"><div><b>掃 QR 玩抽獎 ↗</b><span>學員掃描就進轉盤介面</span></div></a>
+    </div>
+    <div class="score">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <h3 style="margin:0;font-size:30px;font-family:var(--serif)">小組積分榜</h3>
+        <button class="btn sm" id="scoreReset" type="button">積分歸零</button>
+      </div>
+      <p class="note" style="margin:4px 0 0">主答 +3、補充 +1。組名可以直接點擊修改。積分存在主持電腦上。</p>
+      <div class="teams" id="teams"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 ROLES ================= -->
+<section class="sec alt" id="roles" data-dot="角色挑戰">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">06</div><div class="sec-kicker">職業情境・同業現身說法</div><h2 class="rise">不同行業，有不同的「我沒空」。</h2></div>
+    <p class="sec-intro">第一種挑戰：假設你要約的是下面這些人，他們會怎麼拒絕？小組派人上台演練，金質導師點評。演練要點先別打開。</p>
+    <div class="personas" id="personas"></div>
+    <div style="margin-top:20px"><button class="btn fire" id="rolePick" type="button">隨機抽一個角色</button></div>
+
+    <div class="peer">
+      <div class="panel">
+        <h3 style="margin:0 0 4px;font-size:27px;font-family:var(--serif)">第二種挑戰：現場的行業，現場破解</h3>
+        <p class="note" style="margin:0 0 12px">寫下你的專業類別（例：平面設計、水電、保險），全場的行業會長在這裡。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input class="field" id="jobIn" maxlength="12" placeholder="我的專業類別" style="flex:1;min-width:180px">
+          <button class="btn gold" id="jobAdd" type="button">加入</button>
+        </div>
+        <p class="err" id="jobErr" role="alert"></p>
+        <div class="cloud" id="cloud" aria-live="polite"></div>
+        <button class="btn fire sm" id="jobPick" type="button" style="margin-top:14px">隨機抽一個行業</button>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 4px;font-size:27px;font-family:var(--serif)">抽到之後，問這兩題</h3>
+        <p class="note" id="jobNow" style="margin:0">還沒抽。</p>
+        <div class="two-q">
+          <div><b>情況一：這個行業已經有人加入了。</b><br>同業都說「我們很忙、常熬夜、不需要」，那你為什麼願意來？請當事人現身說法。</div>
+          <div><b>情況二：你來了，可是你的同行都不來。</b><br>約了上下游一圈，好像只有你一個「神經病」會來。要怎麼想，才不被潑冷水？</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 MENTOR ================= -->
+<section class="sec dark" id="mentor" data-dot="導師轉椅">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">07</div><div class="sec-kicker">金質獎章導師轉椅</div><h2 class="rise">敢開口的人，來當評審。</h2></div>
+    <p class="sec-intro">評審是拿過金質獎章、親自邀約超過 50 到 100 位來賓的夥伴，心理素質最強。演練時導師背對舞台，聽到讓他想轉身的那一句，就按下轉身。</p>
+    <figure class="slot" style="margin-bottom:34px"><img data-slot="IMG-006" src="img/img-006.svg" alt="三位評審坐在紅色高背椅上，其中一位正轉身亮燈，舞台上的學員正在演練邀約" width="1600" height="900" style="aspect-ratio:16/9"></figure>
+    <div class="chairs" id="chairs"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px"><button class="btn gold" id="chairReset" type="button">三張椅子轉回去</button><span class="note" id="chairMsg" aria-live="polite"></span></div>
+    <h3 style="font-size:26px;margin:0 0 12px">導師點評四把尺</h3>
+    <div class="criteria">
+      <label><input type="checkbox"> <span><b>純粹利他</b><br>是在送機會，不是在求幫忙</span></label>
+      <label><input type="checkbox"> <span><b>沒有推銷痕跡</b><br>不賣東西、不逼對方加入</span></label>
+      <label><input type="checkbox"> <span><b>語氣有底氣</b><br>確定的時間、確定的人</span></label>
+      <label><input type="checkbox"> <span><b>把選擇權交還</b><br>尊重、不勉強、大氣</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 CALLBACK ================= -->
+<section class="sec" id="callback" data-dot="諮詢與回訪">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">08</div><div class="sec-kicker">邀約・諮詢・回訪</div><h2 class="rise">三件事，不要混成一件事。</h2></div>
+    <div class="relay" id="relay">
+      <div><span class="st">第一棒</span><h3>邀約</h3><p>開口，把對方帶進門。像帶朋友到樂園門口，進去玩什麼，是他的選擇。</p></div>
+      <div><span class="st">第二棒</span><h3>會後諮詢</h3><p><b>尊重、不勉強、大氣。</b>當面約好回訪時間：「48 小時內，會有一通約 3 分鐘的電話。」</p></div>
+      <div><span class="st">第三棒</span><h3>48 小時回訪</h3><p>決定轉換的最後一哩路。不是推銷，是好奇：是什麼原因讓你沒有打算加入？</p></div>
+    </div>
+    <div class="sop">
+      <div>
+        <div class="call">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div><span style="font-size:20px">回訪電話模擬</span><div class="clock" id="callClock">0:00</div></div>
+            <div style="display:flex;gap:10px"><button class="btn gold sm" id="callPlay" type="button">開始通話</button><button class="btn sm" id="callFast" type="button">快轉 ×10</button></div>
+          </div>
+          <div class="ctrack"><i id="callBar"></i></div>
+          <div id="callSteps"></div>
+        </div>
+        <figure class="slot" style="margin-top:24px"><img data-slot="IMG-007" src="img/img-007.svg" alt="一位接待夥伴拿著手機微笑通話，桌上放著來賓問卷與時鐘，標示 48 小時" width="1200" height="900" style="aspect-ratio:4/3"></figure>
+      </div>
+      <div>
+        <h3 style="margin:0 0 14px;font-size:28px;font-family:var(--serif)">六大經典異議，回訪時這樣接</h3>
+        <div class="acc" id="acc"></div>
+        <div class="tip"><b>失約來賓的名牌秘訣：</b>來賓臨時沒到，把當天印好的專屬名牌、桌牌拍照傳給他：「今天大家都在問你怎麼沒來，我幫你把位子保留到下週。」超出預期的用心，最容易化解尷尬。</div>
+        <p class="note" style="margin-top:16px">各分會的回訪怎麼做？真誠回訪有效果的經驗，請寫進下面的破解方案庫。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 BANK ================= -->
+<section class="sec alt" id="bank" data-dot="破解方案庫">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">09</div><div class="sec-kicker">大家的答案，留在這裡</div><h2 class="rise">以後被拒絕，回來這一頁。</h2></div>
+    <p class="sec-intro">每一組討論出的好方法，都寫進這裡。課後遇到任何邀約障礙，打開這一頁就看得到大家的成長和具體的做法。覺得好用就按讚，好方法會浮到最上面。</p>
+    <div class="bank-grid">
+      <form class="panel addbox" id="solForm" novalidate style="margin-top:0" data-works-form="superpower-1120">
+        <h3 style="margin:0;font-size:26px;font-family:var(--serif)">寫下一個破解方法</h3>
+        <label for="solObj">破解哪一個拒絕？</label>
+        <select name="item" class="field" id="solObj"></select>
+        <label for="solThey">對方實際說了什麼（選填）</label>
+        <input name="extra1" class="field" id="solThey" maxlength="80" placeholder="例：早上七點？我起不來啦">
+        <label for="solHow">我們的破解說法或做法</label>
+        <textarea name="message" class="field" id="solHow" maxlength="400" placeholder="寫成可以直接講出口的一段話"></textarea>
+        <label for="solBy">小組／署名（選填）</label>
+        <input name="extra2" class="field" id="solBy" maxlength="20" placeholder="例：第三組">
+        <p class="err" id="solErr" role="alert"></p>
+        <button class="btn fire" type="submit">放進方案庫</button>
+      </form>
+      <div>
+        <div class="bank-tools">
+          <input class="field" id="solSearch" type="search" placeholder="搜尋：例如 太貴、早起、設計師" aria-label="搜尋方案">
+          <select class="field" id="solFilter" aria-label="依拒絕理由篩選" style="max-width:340px"></select>
+        </div>
+        <p class="note" id="solMeta" style="margin:0 0 12px"></p>
+        <div class="sols" id="sols"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 SONG ================= -->
+<section class="sec" id="song" data-dot="信念之歌">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">10</div><div class="sec-kicker">信念是最強的武器</div><h2 class="rise">把拒絕，唱成一首俏皮的歌。</h2></div>
+    <div class="song">
+      <div class="lyric" id="lyric"><h3>〈一招破萬招〉草稿</h3><span>你說太早，太陽也還沒起床
+我說正好，早起的人在等你登場
+你說太貴，一週一千塊而已
+換來五十個業務副總天天幫你想</span>
+
+<span class="ch">（副歌）
+別替他算命，別替他說不
+我是來送機會，不是來討生路
+一招破萬招，信念站得住
+他說他很忙，忙的人最需要幫助</span>
+
+<span>你說不需要，客戶接不完
+那人才呢伯樂呢，誰陪你往上看
+你說怕約束，你說愛自由
+自由的人，最懂得挑對的朋友</span>
+
+<span class="ch">（副歌重複）</span></div>
+      <div>
+        <figure class="slot"><img data-slot="IMG-008" src="img/img-008.svg" alt="全場學員手拿歌詞紙一起大聲唱歌，舞台上有人帶動作" width="1200" height="900" style="aspect-ratio:4/3"></figure>
+        <p style="margin-top:22px">這是開場用的草稿。現場各組把今天聽到最痛的拒絕寫成一句歌詞，教練收齊後改成全場版本。</p>
+        <div class="cta-row"><button class="btn gold" id="copyLyric" type="button">複製歌詞</button><a class="btn" href="https://suno.com" target="_blank" rel="noopener">拿去 Suno 做成歌 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 GAMES ================= -->
+<section class="sec alt" id="games" data-dot="回家練功">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">11</div><div class="sec-kicker">隨時隨地玩、回家自己練</div><h2 class="rise">超能力，要每天練一點。</h2></div>
+    <div class="games">
+      <a class="game" href="https://event.bymyway.com/curated/bni-gusest/" target="_blank" rel="noopener"><img src="img/g-guest.webp" alt="你的假設對了嗎互動教材首頁" loading="lazy" width="1000" height="625"><div><b>你的假設對了嗎？↗</b><span>假設決定行為，行為決定結果。三個練習＋自我檢核。</span></div></a>
+      <a class="game" href="https://event.bymyway.com/curated/time-secret/" target="_blank" rel="noopener"><img src="img/g-time.webp" alt="時間的秘密互動工作坊首頁" loading="lazy" width="1000" height="625"><div><b>時間的秘密 ↗</b><span>時間無法管理，只能分配。破解「我沒空」的根。</span></div></a>
+      <a class="game" href="https://event.bymyway.com/curated/a-to-b/" target="_blank" rel="noopener"><img src="img/g-atob.webp" alt="從A到B過橋任務首頁" loading="lazy" width="1000" height="625"><div><b>從 A 到 B：過橋任務 ↗</b><span>自己搭橋為什麼會垮？找到那座橋。</span></div></a>
+      <a class="game" href="https://event.bymyway.com/curated/zaolin/" target="_blank" rel="noopener"><img src="img/g-zaolin.webp" alt="造林漫畫長篇首頁" loading="lazy" width="1000" height="625"><div><b>AI 自我對話漫畫：造林 ↗</b><span>十二章漫畫故事集，思考團隊的意義。</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 ECHO ================= -->
+<section class="sec" id="echo" data-dot="心得牆">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">12</div><div class="sec-kicker">心得分享・大合照</div><h2 class="rise">今天，你帶走哪一句？</h2></div>
+    <div class="echo-grid">
+      <div class="panel addbox" style="margin-top:0">
+        <label for="echoIn" style="font-size:22px">一句話就好</label>
+        <textarea class="field" id="echoIn" maxlength="120" placeholder="例：對方還沒拒絕，我先不要拒絕自己"></textarea>
+        <p class="err" id="echoErr" role="alert"></p>
+        <button class="btn fire" id="echoAdd" type="button">貼上心得牆</button>
+        <div class="qr"><img id="qrImg" alt="這一頁的 QR 碼" width="150" height="150"><div><b>把這一頁帶走</b><p class="note" style="margin:4px 0 10px">掃描就能回來看方案庫。</p><button class="btn sm" id="copyLink" type="button">複製連結</button></div></div>
+      </div>
+      <div class="echoes" id="echoes"></div>
+    </div>
+    <div class="panel" style="margin-top:40px;text-align:center;background:var(--gold)">
+      <p style="font-family:var(--serif);font-weight:900;font-size:clamp(30px,3.6vw,46px);margin:0;line-height:1.3">最後，全體上台，大合照。</p>
+      <p style="margin:8px 0 0">把今天練出來的超能力，帶回你的分會。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">被拒絕不可怕，<br>先替對方算命才可怕。</p>
+    <ul>
+      <li>本網頁由 <a href="https://www.tava-ai.com/" target="_blank" rel="noopener">TAVA AI</a> 製作</li>
+      <li>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></li>
+      <li>友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a></li>
+      <li><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a></li>
+    </ul>
+  </div>
+</footer>
+
+<nav class="dots" id="dots" aria-label="段落導覽"></nav>
+
+<div class="dock" id="dock">
+  <div class="dock-panel" id="dockPanel">
+    <b style="color:var(--gold)">講師工具</b>
+    <a href="https://event.bymyway.com/wheel" target="_blank" rel="noopener">抽獎轉盤系統 ↗</a>
+    <a href="https://event.bymyway.com/qr/wheel-print.html" target="_blank" rel="noopener">掃 QR 玩抽獎頁 ↗</a>
+    <button type="button" id="dProj">投影：抗拒點 Top 10</button>
+    <button type="button" id="dStage">簡報模式：開（← → 換段）</button>
+    <button type="button" id="dFull">全螢幕</button>
+  </div>
+  <button class="dock-btn" id="dockBtn" type="button" aria-expanded="false" aria-controls="dockPanel">講師<br>工具</button>
+</div>
+
+<div class="overlay" id="ovResult" role="dialog" aria-modal="true" aria-labelledby="ovVal">
+  <div class="ov-card">
+    <div class="lbl" id="ovLbl">抽中了</div>
+    <div class="val" id="ovVal"></div>
+    <div class="sub" id="ovSub"></div>
+    <div class="cta-row" style="justify-content:center"><button class="btn fire" id="ovTimer" type="button">開始 90 秒</button><button class="btn" id="ovClose" type="button">關閉</button></div>
+  </div>
+</div>
+<div class="overlay" id="ovProj" role="dialog" aria-modal="true" aria-label="抗拒點排行投影">
+  <div class="proj">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>全場最痛 Top 10</h3><button class="btn gold sm" id="projClose" type="button">關閉投影</button></div>
+    <p style="margin:0 0 10px;font-size:22px" id="projMeta"></p>
+    <ol class="lb" id="projBoard"></ol>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   資料模式（與 creator-survey 同一套後端合約，可直接複製 nmda-ai 的後端改名）
+   API_BASE = '/api/superpower'：連線模式，多人即時，每 4 秒輪詢。
+   後端還沒開好或打不到時，自動改成「本機示範模式」（存在這台瀏覽器），網頁照常可用。
+   需要的端點：
+     GET  {API}/state?event={EVENT_ID} → {polls:{pollId:{key:count}}, options:[{key,label,poll}],
+                                          echoes:[{id,body,ts}], skills:[{id,name,kind,use,how,by,likes,ts}], words:[{w,n}]}
+     POST {API}/marks/sync   ← {event, visitor, marks:[[pollId,key],...]}   （整份覆蓋，伺服器自己算票）
+     POST {API}/options      ← {event, poll:'obj', key, label}
+     POST {API}/skills       ← {event,id,name,kind,use,how,by,likes:0,ts}   （破解方案庫）
+     POST {API}/skills/{id}/like ← {delta:1|-1}
+     POST {API}/echoes       ← {event,id,body,ts}                          （心得牆）
+     POST {API}/words        ← {event,w}                                   （現場行業雲）
+   polls：obj＝抗拒點 +1（多選）、cause＝上次沒開口的原因（單選）
+   ========================================================= */
+const API_BASE = '/api/superpower';
+const EVENT_ID = 'superpower-1120';
+const NS = 'superpower1120:';
+let LIVE = false;
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('superpower1120') : null;
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem(NS+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(NS+k, JSON.stringify(v)); }catch(e){} bc && bc.postMessage(k); }
+};
+const ME = { get(k,d){ return LS.get('me:'+k,d); }, set(k,v){ try{ localStorage.setItem(NS+'me:'+k, JSON.stringify(v)); }catch(e){} } };
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2200); }
+
+/* ---------- 內容資料 ---------- */
+const CATS = {time:'時間',cost:'費用',need:'需求',trust:'信任',rule:'約束',mind:'心態',custom:'現場新增'};
+const OBJ = [
+ {id:'o1',cat:'time',t:'太早了，我起不來',say:'「早上七點？我那時候還在睡。」',core:'習慣夜間作息，把「清晨」當成不屬於商務的時間。',fix:'不爭論早起，請他來看一次：清晨就有幾十位老闆在談生意的震撼。偶爾早起一次，就能自己評估。',bel:'他起不起得來，是他的選擇；我只負責讓他知道這裡值得早起。'},
+ {id:'o2',cat:'time',t:'我很忙，沒時間',say:'「最近案子很多，等我忙完再說。」',core:'深陷第一線雜務，沒有時間槓桿。',fix:'越忙越需要團隊。這裡有人可以幫你分擔、外包，讓你從做苦力變成當老闆。',bel:'忙的人最需要幫助，不是最不需要。'},
+ {id:'o3',cat:'time',t:'每週固定出席，我做不到',say:'「我常出差，不可能每週都到。」',core:'誤以為規則毫無彈性。',fix:'說清楚制度：半年內有缺席額度，還有代理人可以代表出席。',bel:'先把規則講清楚，很多拒絕只是誤會。'},
+ {id:'o4',cat:'time',t:'時機不對，過一陣子再說',say:'「等我年底穩定一點再來。」',core:'把「準備好」當成前提，其實永遠不會準備好。',fix:'邀他先來看一次，不必決定任何事。看完再選時機。',bel:'我邀的是一次體驗，不是一個決定。'},
+ {id:'o5',cat:'cost',t:'太貴了',say:'「一年要好幾萬？太貴了吧。」',core:'只看成本支出，沒算獲客的槓桿。',fix:'一週約一千元，換幾十位老闆幫你留意商機；成交一筆中型案子的淨利就回本了，比請一位業務便宜太多。',bel:'貴不貴，要看換到什麼。'},
+ {id:'o6',cat:'cost',t:'現在手頭緊，沒預算',say:'「今年預算都用完了。」',core:'把它當開銷，而不是投資。',fix:'先來當來賓不用花錢。等看見合作機會，再談投資值不值得。',bel:'先讓他看見價值，錢的問題自然有答案。'},
+ {id:'o7',cat:'cost',t:'看不到投資報酬',say:'「我算過，覺得不划算。」',core:'沒看過別人的成交案例，只能用想像算帳。',fix:'請現場夥伴分享真實引薦案例：從哪裡來、成交多少、花了多久。',bel:'讓數據和見證說話，不是我說。'},
+ {id:'o8',cat:'need',t:'我不需要，客戶已經接不完',say:'「我的案子做不完了，不缺客戶。」',core:'只看到客戶，看不到人才和伯樂。',fix:'客戶夠了，那人才呢？伯樂呢？更穩定、付款信譽更好的案源呢？',bel:'不缺客戶的人，缺的是下一個格局。'},
+ {id:'o9',cat:'need',t:'那裡沒有我要的客戶',say:'「我的客戶是大企業，你們都是小老闆。」',core:'以為只能直接賣給在場的人。',fix:'在場的人不是你的客戶，是你的業務副總。他們身邊的人，才是你的客戶。',bel:'每個人背後，都站著一整個人脈圈。'},
+ {id:'o10',cat:'need',t:'我已經參加很多社團了',say:'「扶輪社、公會都有了，不想再多一個。」',core:'怕又多一份應酬與募款負擔。',fix:'這裡不是聯誼社團：沒有飲宴、沒有募款、只專注商業引薦。在社團不方便談生意的，在這裡剛好可以。',bel:'不是多一個社團，是多一個談生意的地方。'},
+ {id:'o11',cat:'need',t:'我不知道去了能幫我什麼',say:'「去那邊要幹嘛？」',core:'邀約的人沒說清楚他能得到什麼。',fix:'用「玻璃鞋」說法：我身邊有一位某某，正在找符合這三個條件的人，我第一個想到你。',bel:'我不是邀他來開會，是帶他來見一個人。'},
+ {id:'o12',cat:'trust',t:'我聽到一些負評',say:'「我朋友說那裡不怎麼樣。」',core:'用別人的經驗代替自己的判斷。',fix:'謝謝他說實話。每個分會風氣不同，請他親自來看一次我們這裡，自己判斷。',bel:'不急著辯解，請他用自己的眼睛看。'},
+ {id:'o13',cat:'trust',t:'裡面有我不喜歡的人',say:'「那個誰在裡面，我不想跟他同場。」',core:'把一個人的印象，套在整個團體上。',fix:'理解他的感受，再介紹其他和他產業最能合作的幾位夥伴。',bel:'他來，是為了對的人，不是為了避開誰。'},
+ {id:'o14',cat:'trust',t:'是不是傳直銷、老鼠會？',say:'「該不會是要拉下線吧？」',core:'曾被不當推銷騷擾過，戒心很高。',fix:'清楚說明：引薦沒有佣金、沒有上下線，嚴禁多層次傳銷。',bel:'坦蕩說清楚，比任何保證都有力。'},
+ {id:'o15',cat:'trust',t:'沒聽過，不太信任',say:'「這是什麼組織？我沒聽過。」',core:'陌生帶來不安。',fix:'用他認識的人做橋：「你認識的某某也在，他可以跟你聊。」',bel:'信任靠人傳，不靠說明書。'},
+ {id:'o16',cat:'rule',t:'我怕達不到要求的標準',say:'「要一直引薦生意給別人，我做不到。」',core:'把標準想得太高，先否定自己。',fix:'每個人都是從零開始，有教練帶、有夥伴陪，標準是一起練出來的。',bel:'標準不是門檻，是成長的方向。'},
+ {id:'o17',cat:'rule',t:'我喜歡自由，不想被綁',say:'「我就是不喜歡被管、被打分數。」',core:'把「有紀律」等同於「沒自由」。',fix:'紀律換來的是信任，信任換來的是生意。真正的自由，是有選擇權。',bel:'自由的人，最懂得挑對的朋友。'},
+ {id:'o18',cat:'rule',t:'我要先問家人或合夥人',say:'「我回去問一下我太太。」',core:'決策權不在自己，或是委婉推託。',fix:'很好！邀請他把家人或合夥人一起帶來看。',bel:'把決策的人一起請進門。'},
+ {id:'o19',cat:'mind',t:'我不擅長社交、怕上台',say:'「要我自我介紹？我會緊張。」',core:'害怕被評價。',fix:'來賓不用上台表演，第一次只要坐著聽。而且這裡就是練膽量最安全的地方。',bel:'不是要他變外向，是給他一個安全的舞台。'},
+ {id:'o20',cat:'mind',t:'我考慮看看',say:'「好，我再想想。」',core:'真正的顧慮還沒說出口，是煙霧彈。',fix:'溫和好奇地問：「你最主要考慮的是哪一點？」找到真正的原因。',bel:'不猜，用問的。'}
+];
+const CAUSES = [{k:'real',t:'對方真的拒絕了我'},{k:'self',t:'我先替他算命，沒打'},{k:'busy',t:'我自己太忙忘了'}];
+const FORTUNE = [
+ {k:'d',n:'熬夜的設計師',th:['他每天畫圖到兩三點…','早上七點？他一定起不來。','算了，不要打擾他。'],truth:'對方：「其實我一直想認識統包和建商，只是沒人找我。哪一天？我調鬧鐘。」'},
+ {k:'b',n:'很忙的老闆',th:['他生意做那麼大…','一定沒時間理我。','而且他什麼都不缺吧。'],truth:'對方：「我正在找接班舞台給我兒子，你說那裡有年輕的創業家？帶我去看看。」'},
+ {k:'m',n:'二寶三寶媽媽',th:['她要送小孩上學…','早上一定走不開。','約她太為難了。'],truth:'對方：「每週兩小時就能取代晚上的應酬？那我更想去，晚上我才能陪孩子。」'},
+ {k:'w',n:'木工師傅',th:['他案子接不完…','根本不需要客戶。','而且他不喜歡開會。'],truth:'對方：「案子是多，但付款都很慢。你說有兩千坪的廠房在找工班？我去。」'}
+];
+const SCALE = [
+ {t:'「我這個月業績還差一點，拜託幫忙捧場一下。」',a:'bad',why:'焦點在自己。對方聽到的是：要花錢、要花時間。'},
+ {t:'「我身邊有一位擁有兩千坪廠房的老闆，指名在找工程團隊，我第一個想到你。」',a:'good',why:'焦點在對方。這是送上門的商機。'},
+ {t:'「我們公司推出新方案，想佔用你半小時介紹。」',a:'bad',why:'半小時是在拿走對方的時間。'},
+ {t:'「每週有幾十位在地老闆聚在一起，想邀你來向大家介紹你的專業。」',a:'good',why:'給對方一個舞台和曝光機會。'},
+ {t:'「方案快截止了，你要不要趕快了解一下？」',a:'bad',why:'製造壓力，對方第一個反應是防衛。'},
+ {t:'「下週二早上七點，那位總監一定會在現場，我親自帶你去認識。」',a:'good',why:'確定的時間、確定的人，邀約充滿底氣。'}
+];
+const ROLES = [
+ {r:'熬夜型設計師',line:'「我每天畫到兩三點，早上真的爬不起來。」',tip:'別跟他爭早起。讓他看見：和統包商、其他設計師結盟，可以從接案升級成設計總監。'},
+ {r:'忙到沒空的木工、水電師傅',line:'「我案子接不完，不需要人脈。」',tip:'用更穩定、付款信譽更好的大型案源當誘因，例如廠房擴建的發包需求。'},
+ {r:'二寶三寶的媽媽老闆',line:'「早上要送小孩，我真的走不開。」',tip:'每週兩小時的高效商務對接，取代晚上的無效應酬，換回更多家庭時間。'},
+ {r:'事業做很大的老闆',line:'「我們公司規模很大，不需要這種小聚會。」',tip:'不談小生意，談接班舞台、跨界創新專案和策略投資的機會。'},
+ {r:'剛創業的年輕人',line:'「我才剛開始，等穩定一點再說。」',tip:'剛開始最需要第一批客戶和導師。現在進來，是一起長大。'},
+ {r:'業務型的保險／房仲',line:'「我自己就是做業務的，人脈我自己來。」',tip:'一個人跑很累，幾十個人幫你介紹。用引薦取代陌生開發。'}
+];
+const OBJECTIONS6 = [
+ {q:'常出差，無法保證每週出席',a:'謝謝你如實說，這代表你很負責。制度不是要求永遠不能有意外：半年內有缺席額度，出差時也可以請代理人代表你出席。要是規定嚴到不能請假，現場七十幾位老闆早就都被淘汰了。'},
+ {q:'已經參加很多公益社團',a:'正因為你社團經驗豐富，更要說清楚：這裡不是傳統社團。沒有飲宴、募款、虛銜，每週只專注展示專業、互相引薦。很多扶輪社社長也在這裡，因為在這裡談生意不尷尬。賺到了，再回饋社團做公益。'},
+ {q:'現場有人約我聽說明會，是傳直銷嗎？',a:'謝謝你馬上告訴我。我們的鐵律是嚴禁多層次傳銷：引薦沒有佣金、沒有上下線。那位不是我們的正式會員，是另一位不守規矩的來賓。這也說明我們對會員的篩選有多嚴格。'},
+ {q:'剛拆夥／剛離職，沒有明確營業項目',a:'這正是轉機。你十幾年的技術和人脈不會因為異動消失。現在重新定位，先鎖定受保護的產業席位，讓夥伴們幫你重整旗鼓，是最好的起跑點。'},
+ {q:'年費太高，投資報酬不划算',a:'精打細算是對的，我們來算：一年約三萬六，平均一週一千。只要全年成交一筆中型案件，淨利就回本。請一位業務一年至少五六十萬，在這裡等於一週一千元，有五十到七十位業務副總幫你留意商機。'},
+ {q:'以前的團體有人配合度差、搞砸業務',a:'謝謝你直說，換作是我也會生氣。每個分會的風氣取決於領導團隊。我們的鐵律是品格高於業務：會員服務不好，委員會一定調查、糾正，必要時除名。正因為你被傷害過，更值得來看看有紀律的團隊。'}
+];
+const CALL = [
+ {s:0,e:10,b:'0:00–0:10 前 10 秒定錨',q:'「陳小姐您好，我是當天接待您的家玲。依照我們先前約好的，3 分鐘參訪回訪，請問現在方便嗎？」'},
+ {s:10,e:60,b:'0:10–1:00 核對問卷',q:'「您問卷上提到想拓展這類合作對象，我們這裡剛好有幾位相關的夥伴。」'},
+ {s:60,e:120,b:'1:00–2:00 靈魂提問',q:'「您正在創業，需要客戶、人才、資源，這裡都有。我很好奇，是什麼原因讓您目前沒有打算加入呢？」'},
+ {s:120,e:180,b:'2:00–3:00 傾聽，約下一步',q:'不辯解、不強推。聽到真正的顧慮，就用事實解開，再約好下一次見面。'}
+];
+const AGENDA = [
+ {t:'13:00',h:'開場：邀約是一種超能力',p:'創業三大剛需：客戶、人才、伯樂。分組、介紹評審。',a:'#needs'},
+ {t:'13:20',h:'你的假設對了嗎？',p:'算命機、好消息壞消息天秤。我們是不是倒因為果？',a:'#belief'},
+ {t:'13:50',h:'抗拒點審判庭：全場 +1',p:'勾選你遇過的拒絕，看全場最痛 Top 10，新增沒列到的。',a:'#court'},
+ {t:'14:20',h:'命運轉盤：小組協力攻防',p:'抽題、抽組，90 秒回答，其他組補充，積分競賽。',a:'#wheel-sec'},
+ {t:'15:00',h:'中場休息',p:'喝水、交換名片、寫下第一個破解方法。',a:'#bank'},
+ {t:'15:10',h:'角色挑戰＋同業現身說法',p:'職業情境演練，金質導師轉椅點評。',a:'#roles'},
+ {t:'15:50',h:'邀約・諮詢・回訪',p:'諮詢示範，48 小時電話回訪 SOP，各分會經驗交流。',a:'#callback'},
+ {t:'16:30',h:'信念之歌＋心得分享',p:'把拒絕唱成歌，每人帶走一句。',a:'#song'},
+ {t:'16:50',h:'大合照',p:'把超能力帶回分會。',a:'#echo'}
+];
+const SEED_SOLS = OBJECTIONS6.map((x,i)=>({id:'seed'+i,name:['o3','o10','o14','o4','o5','o12'][i],kind:'',use:x.q,how:x.a,by:'大樹教練教材',likes:0,ts:0,seed:true}));
+
+/* ---------- 狀態 ---------- */
+let S = {polls:{},options:[],echoes:[],skills:[],words:[]};
+async function api(path, body){
+  const ctl = new AbortController(); const tm = setTimeout(()=>ctl.abort(), 8000);
+  try{
+    const r = await fetch(API_BASE+path, body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:EVENT_ID,...body}),signal:ctl.signal}:{signal:ctl.signal});
+    if(!r.ok) throw new Error(r.status);
+    const ct = r.headers.get('content-type')||'';
+    if(!ct.includes('json')) throw new Error('not json');
+    return await r.json().catch(()=>({}));
+  } finally { clearTimeout(tm); }
+}
+function loadLocal(){
+  S = {polls:LS.get('polls',{}),options:LS.get('options',[]),echoes:LS.get('echoes',[]),skills:LS.get('skills',[]),words:LS.get('words',[])};
+}
+async function refresh(){
+  if(LIVE){ try{ const st = await api('/state?event='+EVENT_ID); S = Object.assign({polls:{},options:[],echoes:[],skills:[],words:[]}, st); }catch(e){} }
+  else loadLocal();
+  renderLive();
+}
+function visitorId(){ let v=ME.get('vid',null); if(!v){ v='v'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); ME.set('vid',v);} return v; }
+function bump(poll,key,d){ const p=S.polls[poll]=S.polls[poll]||{}; p[key]=Math.max(0,(p[key]||0)+d); LS.set('polls',S.polls); }
+function myMarks(){ const m=[]; (ME.get('sent:obj',[])).forEach(k=>m.push(['obj',k])); const c=ME.get('sent:cause',null); if(c) m.push(['cause',c]); return m; }
+async function syncMarks(){ if(!LIVE) return; try{ await api('/marks/sync',{visitor:visitorId(),marks:myMarks()}); }catch(e){ toast('網路不穩，稍後會再送一次'); } refresh(); }
+
+/* ---------- 抗拒點 ---------- */
+let curCat = 'all';
+function allObjs(){
+  const custom = (S.options||[]).filter(o=>o.poll==='obj').map(o=>({id:o.key,cat:(o.cat&&CATS[o.cat])?o.cat:'custom',t:o.label,say:'',custom:true}));
+  return OBJ.concat(custom);
+}
+function renderFilters(){
+  const counts = {}; allObjs().forEach(o=>counts[o.cat]=(counts[o.cat]||0)+1);
+  const keys = ['all',...Object.keys(CATS).filter(k=>counts[k])];
+  $('#filters').innerHTML = keys.map(k=>`<button type="button" data-cat="${k}" aria-pressed="${curCat===k}">${k==='all'?'全部':CATS[k]}${k==='all'?'':' '+counts[k]}</button>`).join('');
+}
+function renderObjs(){
+  const draft = ME.get('draft:obj',[]), votes = (S.polls.obj)||{};
+  const list = allObjs().filter(o=>curCat==='all'||o.cat===curCat);
+  const open = new Set($$('.obj.open').map(e=>e.dataset.id));
+  const html = list.map(o=>`
+   <article class="obj ${draft.includes(o.id)?'marked':''} ${o.custom?'custom':''} ${open.has(o.id)?'open':''}" data-id="${o.id}">
+     <div class="top"><span class="chip c-${o.cat}">${CATS[o.cat]}</span><span class="cnt">${votes[o.id]||0}<small> 人遇過</small></span></div>
+     <h3>${esc(o.t)}</h3>${o.say?`<p class="say">${esc(o.say)}</p>`:''}
+     <div class="row"><button class="plus" type="button" aria-pressed="${draft.includes(o.id)}">${draft.includes(o.id)?'✓ 我也遇過':'+1 我也遇過'}</button>
+     ${o.custom?'':`<button class="peek" type="button">${open.has(o.id)?'收起':'看破解方向'}</button>`}</div>
+     ${o.custom?'':`<div class="ans"><p><b>心理癥結</b>　${o.core}</p><p><b>破解方向</b>　${o.fix}</p><p><b>信念一招</b>　${o.bel}</p></div>`}
+   </article>`).join('');
+  if(html!==renderObjs._h){ $('#objs').innerHTML=html; renderObjs._h=html; }
+  renderSubmit();
+}
+function renderSubmit(){
+  const d=ME.get('draft:obj',[]), t=ME.get('sent:obj',[]);
+  const same = d.length===t.length && d.every(x=>t.includes(x));
+  const btn=$('#objSubmit'), msg=$('#objMsg'); msg.className='msg';
+  if(!d.length && !t.length){ btn.disabled=true; msg.textContent='勾選你遇過的理由，再按「送出」'; }
+  else if(same){ btn.disabled=true; msg.textContent=`已送出 ${t.length} 項，已計入全場統計。想改，改選後再送出。`; }
+  else { btn.disabled=false; msg.classList.add('warn'); msg.textContent=`已選 ${d.length} 項，還沒送出！按「送出」才會計入。`; }
+}
+$('#filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; curCat=b.dataset.cat; renderFilters(); renderObjs(); });
+$('#objs').addEventListener('click',e=>{
+  const card=e.target.closest('.obj'); if(!card) return; const id=card.dataset.id;
+  if(e.target.closest('.peek')){ card.classList.toggle('open'); e.target.textContent=card.classList.contains('open')?'收起':'看破解方向'; return; }
+  if(e.target.closest('.plus')){
+    let d=ME.get('draft:obj',[]); d = d.includes(id)? d.filter(x=>x!==id) : d.concat(id); ME.set('draft:obj',d);
+    if(d.includes(id)) sfx('tick'); renderObjs();
+  }
+});
+$('#objSubmit').addEventListener('click',async()=>{
+  const d=ME.get('draft:obj',[]), t=ME.get('sent:obj',[]);
+  if(!LIVE){ t.filter(k=>!d.includes(k)).forEach(k=>bump('obj',k,-1)); d.filter(k=>!t.includes(k)).forEach(k=>bump('obj',k,1)); }
+  ME.set('sent:obj',d); renderSubmit(); sfx('ding'); burst(); toast('已送出，已計入全場統計');
+  if(LIVE) await syncMarks(); else renderLive();
+});
+function renderBoard(el, metaEl){
+  const votes=(S.polls.obj)||{}; const list=allObjs().map(o=>({...o,n:votes[o.id]||0})).filter(o=>o.n>0).sort((a,b)=>b.n-a.n).slice(0,10);
+  const max = list.length? list[0].n : 1; const total = Object.values(votes).reduce((a,b)=>a+b,0);
+  metaEl.textContent = total? `全場已累積 ${total} 次 +1${LIVE?'，每 4 秒更新':''}` : '等第一位送出…';
+  el.innerHTML = list.length? list.map((o,i)=>`<li><span class="rk">${i+1}</span><div class="bar"><i style="width:${Math.max(8,o.n/max*100)}%"></i><b><span>${esc(o.t)}</span><span>${o.n}</span></b></div></li>`).join('') : '<li><span class="rk">–</span><div class="bar"><b>還沒有人送出，第一個開口的人最勇敢。</b></div></li>';
+}
+$('#addBtn').addEventListener('click',async()=>{
+  const v=$('#newReason').value.trim(), cat=$('#newCat').value;
+  if(v.length<2){ $('#newErr').textContent='至少寫 2 個字，我們才知道對方怎麼說。'; $('#newReason').focus(); return; }
+  if(allObjs().some(o=>o.t===v)){ $('#newErr').textContent='這一句已經有了，直接到上面 +1 就好。'; return; }
+  $('#newErr').textContent='';
+  const o={key:'c'+uid(),label:v,poll:'obj',cat};
+  S.options=(S.options||[]).concat(o);
+  if(LIVE){ try{ await api('/options',o); }catch(e){ toast('送出失敗，請再試一次'); return; } } else LS.set('options',S.options);
+  let d=ME.get('draft:obj',[]); d.push(o.key); ME.set('draft:obj',d);
+  $('#newReason').value=''; curCat='all'; renderFilters(); renderObjs(); renderSolSelects();
+  toast('已新增，記得按「送出我的 +1」'); sfx('ding');
+});
+
+/* ---------- 上次沒開口 poll ---------- */
+function renderCause(){
+  const v=(S.polls.cause)||{}, mine=ME.get('sent:cause',null), tot=CAUSES.reduce((a,c)=>a+(v[c.k]||0),0)||0;
+  $('#causePoll').innerHTML = CAUSES.map(c=>{ const n=v[c.k]||0, pct= tot? Math.round(n/tot*100):0;
+    return `<div class="opt"><button class="btn sm ${mine===c.k?'fire':''}" type="button" data-k="${c.k}" aria-pressed="${mine===c.k}">選這個</button><div class="bar"><i class="${c.k==='self'?'':'g'}" style="width:${pct}%"></i><b>${c.t}・${n} 人（${pct}%）</b></div></div>`; }).join('');
+}
+$('#causePoll').addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k, old=ME.get('sent:cause',null);
+  if(old===k) return;
+  if(!LIVE){ if(old) bump('cause',old,-1); bump('cause',k,1); }
+  ME.set('sent:cause',k); sfx('tick'); if(LIVE) await syncMarks(); else renderLive();
+});
+
+/* ---------- 算命機 ---------- */
+$('#fortunePick').innerHTML = FORTUNE.map(f=>`<button class="pp" type="button" data-k="${f.k}" aria-pressed="false">${f.n}</button>`).join('');
+let fortune=null, fTimers=[];
+$('#fortunePick').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; fortune=FORTUNE.find(f=>f.k===b.dataset.k);
+  $$('#fortunePick .pp').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  fTimers.forEach(clearTimeout); fTimers=[];
+  $('#truth').className='reveal'; $('#callBtn').disabled=true;
+  $('#thoughts').innerHTML = fortune.th.map(t=>`<p class="thought">${t}</p>`).join('');
+  $$('#thoughts .thought').forEach((p,i)=>fTimers.push(setTimeout(()=>{p.classList.add('in'); sfx('tick');}, RM?0:500+i*900)));
+  fTimers.push(setTimeout(()=>{$('#callBtn').disabled=false;}, RM?0:500+fortune.th.length*900));
+});
+$('#callBtn').addEventListener('click',()=>{ if(!fortune) return; const t=$('#truth'); t.innerHTML=`${fortune.truth}<br><span style="font-weight:400">他根本還沒拒絕你。剛才那些，是你替他算的命。</span>`; t.className='reveal in'; sfx('ding'); });
+
+/* ---------- 天秤 ---------- */
+let scI=0, scAns=false, goodN=0, badN=0, will=50;
+function scShow(){ const c=SCALE[scI%SCALE.length]; $('#scCard').textContent=c.t; $('#scFb').textContent=''; scAns=false; $$('[data-ans]').forEach(b=>b.disabled=false); }
+$$('[data-ans]').forEach(b=>b.addEventListener('click',()=>{
+  if(scAns) return; scAns=true; const c=SCALE[scI%SCALE.length], right=b.dataset.ans===c.a;
+  $$('[data-ans]').forEach(x=>x.disabled=true);
+  if(c.a==='good'){ goodN++; will=Math.min(100,will+16); } else { badN++; will=Math.max(0,will-16); }
+  $('#goodN').textContent=goodN; $('#badN').textContent=badN;
+  const tilt = Math.max(-14,Math.min(14,(badN-goodN)*5));
+  $('#beam').style.transform=`rotate(${-tilt}deg)`;
+  $('#receiver').className='receiver '+(c.a==='good'?'gold':'red');
+  $('#willBar').style.width=will+'%'; $('#willTxt').textContent=will+'%';
+  $('#scFb').innerHTML=(right?'<b style="color:var(--mint)">答對了！</b> ':'<b style="color:var(--flame-d)">再想想：</b> ')+c.why;
+  sfx(right?'ding':'buzz');
+}));
+$('#scNext').addEventListener('click',()=>{ scI++; scShow(); });
+scShow();
+
+/* ---------- 轉盤 ---------- */
+const PAL=['#E8452C','#FFC233','#1B1F3B','#FFF7E8','#1E8E6E','#F59A7E','#3B4290','#FFE3A3'];
+let wsrc='groups', wAngle=0, spinning=false, used={groups:[],objs:[],roles:[],jobs:[]}, hist=[];
+function wItems(){
+  if(wsrc==='groups'){ const n=Math.max(2,Math.min(16,+$('#groupN').value||6)); return Array.from({length:n},(_,i)=>teamName(i)); }
+  if(wsrc==='objs'){ const v=(S.polls.obj)||{}; return allObjs().sort((a,b)=>(v[b.id]||0)-(v[a.id]||0)).slice(0,16).map(o=>o.t); }
+  if(wsrc==='roles') return ROLES.map(r=>r.r);
+  const w=(S.words||[]).map(x=>x.w); return w.length? w.slice(0,24) : ['（先請大家加入行業）'];
+}
+function wList(){ const all=wItems(); if(!$('#noRepeat').checked) return all; const l=all.filter(x=>!used[wsrc].includes(x)); return l.length? l : all; }
+function drawWheel(){
+  const c=$('#wheel'), x=c.getContext('2d'), items=wList(), n=items.length, R=480, cx=500, cy=500;
+  x.clearRect(0,0,1000,1000); x.save(); x.translate(cx,cy); x.rotate(wAngle);
+  const seg=Math.PI*2/n;
+  for(let i=0;i<n;i++){
+    x.beginPath(); x.moveTo(0,0); x.arc(0,0,R,-Math.PI/2+i*seg,-Math.PI/2+(i+1)*seg); x.closePath();
+    const col=PAL[i%PAL.length]; x.fillStyle=(n%PAL.length===1&&i===n-1)?PAL[5]:col; x.fill(); x.lineWidth=6; x.strokeStyle='#1B1F3B'; x.stroke();
+    x.save(); x.rotate(-Math.PI/2+(i+.5)*seg); x.textAlign='right'; x.textBaseline='middle';
+    const dark=['#1B1F3B','#E8452C','#1E8E6E','#3B4290'].includes(x.fillStyle.toUpperCase?x.fillStyle.toUpperCase():x.fillStyle);
+    x.fillStyle=dark?'#FFF7E8':'#1B1F3B';
+    let label=items[i]; const fs = n>12?30:n>8?36:44; x.font=`900 ${fs}px "Noto Sans TC",sans-serif`;
+    const maxW=R-150; while(x.measureText(label).width>maxW && label.length>2) label=label.slice(0,-1);
+    if(label!==items[i]) label=label.slice(0,-1)+'…';
+    x.fillText(label,R-30,0); x.restore();
+  }
+  x.beginPath(); x.arc(0,0,R,0,Math.PI*2); x.lineWidth=12; x.strokeStyle='#1B1F3B'; x.stroke();
+  for(let i=0;i<n;i++){ const a=-Math.PI/2+i*seg; x.beginPath(); x.arc(Math.cos(a)*(R-14),Math.sin(a)*(R-14),9,0,Math.PI*2); x.fillStyle='#FFC233'; x.fill(); x.lineWidth=3; x.stroke(); }
+  x.restore();
+}
+function spin(){
+  if(spinning) return; const items=wList(), n=items.length; if(!n) return; spinning=true;
+  const seg=Math.PI*2/n, pick=Math.floor(Math.random()*n);
+  // 指針在正上方：讓 pick 區段中心轉到 -PI/2 位置 → 角度 wAngle 使 (pick+.5)*seg + wAngle ≡ 0 (mod 2PI)
+  const target0 = -((pick+.5)*seg) + (Math.random()-.5)*seg*.6;
+  const base = wAngle - (wAngle % (Math.PI*2));
+  const target = base + Math.PI*2*(RM?1:6) + ((target0 % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
+  const start=wAngle, dur=RM?300:5200, t0=performance.now(); let lastSeg=null;
+  (function f(now){
+    const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,4);
+    wAngle=start+(target-start)*e; drawWheel();
+    const s=Math.floor((((-wAngle)%(Math.PI*2))+Math.PI*2)%(Math.PI*2)/seg); if(s!==lastSeg){ lastSeg=s; sfx('tick'); }
+    if(k<1) requestAnimationFrame(f); else { spinning=false; done(items[pick]); }
+  })(t0);
+}
+function done(v){
+  if($('#noRepeat').checked) used[wsrc].push(v);
+  const lbl={groups:'上場的是',objs:'這一題',roles:'挑戰角色',jobs:'現場行業'}[wsrc];
+  hist.unshift(v); $('#resLbl').textContent=lbl; $('#resVal').textContent=v; $('#resHist').textContent='抽過：'+hist.slice(0,8).join('、');
+  let sub='';
+  if(wsrc==='objs'){ const o=allObjs().find(o=>o.t===v); sub = o&&o.say? o.say : '對方這樣說，你怎麼接？'; }
+  if(wsrc==='groups') sub='90 秒回答，其他組準備補充。';
+  if(wsrc==='roles'){ const r=ROLES.find(r=>r.r===v); sub=r?r.line:''; highlightRole(v); }
+  if(wsrc==='jobs'){ sub='同業現身說法：你為什麼願意來？'; highlightJob(v); }
+  $('#ovLbl').textContent=lbl; $('#ovVal').textContent=v; $('#ovSub').textContent=sub;
+  $('#ovResult').classList.add('show'); $('#ovClose').focus(); sfx('win'); confetti();
+  drawWheel();
+}
+$('#spinBtn').addEventListener('click',spin);
+$('#srcTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||spinning) return; wsrc=b.dataset.src; $$('#srcTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawWheel(); });
+$('#groupN').addEventListener('change',()=>{ renderTeams(); drawWheel(); });
+$('#noRepeat').addEventListener('change',drawWheel);
+$('#resetWheel').addEventListener('click',()=>{ used={groups:[],objs:[],roles:[],jobs:[]}; hist=[]; $('#resHist').textContent=''; drawWheel(); toast('轉盤已重置'); });
+$('#ovClose').addEventListener('click',()=>$('#ovResult').classList.remove('show'));
+$('#ovTimer').addEventListener('click',()=>{ $('#ovResult').classList.remove('show'); startTimer(90); document.getElementById('wheel-sec').scrollIntoView({behavior:RM?'auto':'smooth'}); });
+
+/* ---------- 計時器 ---------- */
+let tLeft=90, tInt=null;
+function showT(){ const m=Math.floor(tLeft/60), s=tLeft%60; $('#tdisp').textContent=`${m}:${String(s).padStart(2,'0')}`; $('#tdisp').classList.toggle('warn',tLeft<=10); }
+function startTimer(sec){ clearInterval(tInt); tLeft=sec; showT(); tInt=setInterval(()=>{ tLeft--; showT(); if(tLeft<=5&&tLeft>0) sfx('tick'); if(tLeft<=0){ clearInterval(tInt); sfx('buzz'); toast('時間到！其他組可以補充了'); } },1000); }
+$('#tStart').addEventListener('click',()=>startTimer(90));
+$('#t3').addEventListener('click',()=>startTimer(180));
+$('#tReset').addEventListener('click',()=>{ clearInterval(tInt); tLeft=90; showT(); });
+
+/* ---------- 積分 ---------- */
+function teamName(i){ const n=ME.get('teamnames',{}); return n[i]||`第 ${i+1} 組`; }
+function renderTeams(){
+  const n=Math.max(2,Math.min(16,+$('#groupN').value||6)), pts=ME.get('pts',{}); const max=Math.max(0,...Array.from({length:n},(_,i)=>pts[i]||0));
+  $('#teams').innerHTML=Array.from({length:n},(_,i)=>`<div class="team ${max>0&&(pts[i]||0)===max?'lead':''}" data-i="${i}"><input value="${esc(teamName(i))}" aria-label="組名"><div class="pts">${pts[i]||0}</div><div class="pb"><button type="button" data-d="3">+3</button><button type="button" data-d="1">+1</button><button type="button" data-d="-1">−1</button></div></div>`).join('');
+}
+$('#teams').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=b.closest('.team').dataset.i, pts=ME.get('pts',{}); pts[i]=(pts[i]||0)+(+b.dataset.d); ME.set('pts',pts); sfx(+b.dataset.d>0?'ding':'tick'); renderTeams(); });
+$('#teams').addEventListener('change',e=>{ if(e.target.tagName!=='INPUT') return; const i=e.target.closest('.team').dataset.i, n=ME.get('teamnames',{}); n[i]=e.target.value.trim()||`第 ${+i+1} 組`; ME.set('teamnames',n); drawWheel(); });
+$('#scoreReset').addEventListener('click',()=>{ if(confirm('確定把所有小組積分歸零？')){ ME.set('pts',{}); renderTeams(); } });
+
+/* ---------- 角色 ---------- */
+$('#personas').innerHTML=ROLES.map(r=>`<article class="pc" data-r="${esc(r.r)}"><span class="role">${r.r}</span><p class="line">${r.line}</p><details><summary>演練要點（演完再打開）</summary><p>${r.tip}</p></details></article>`).join('');
+function highlightRole(v){ $$('.pc').forEach(p=>p.classList.toggle('hit',p.dataset.r===v)); }
+$('#rolePick').addEventListener('click',()=>{ const r=ROLES[Math.floor(Math.random()*ROLES.length)]; highlightRole(r.r); sfx('win'); $(`.pc[data-r="${r.r}"]`).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}); });
+
+/* ---------- 行業雲 ---------- */
+function renderCloud(){
+  const w=(S.words||[]).slice().sort((a,b)=>(b.n||1)-(a.n||1));
+  $('#cloud').innerHTML = w.length? w.map(x=>`<span data-w="${esc(x.w)}" style="font-size:${Math.min(34,20+((x.n||1)-1)*3)}px">${esc(x.w)}${(x.n||1)>1?' ×'+x.n:''}</span>`).join('') : '<p class="note" style="margin:0">還沒有人加入。第一個寫下行業的人，最有機會被抽中。</p>';
+}
+function highlightJob(v){ $$('#cloud span').forEach(s=>s.classList.toggle('hit',s.dataset.w===v)); $('#jobNow').innerHTML=`抽到：<b style="color:var(--flame-d);font-size:26px">${esc(v)}</b>`; }
+$('#jobAdd').addEventListener('click',async()=>{
+  const v=$('#jobIn').value.trim(); if(v.length<2){ $('#jobErr').textContent='寫 2 個字以上的行業名稱。'; return; } $('#jobErr').textContent='';
+  if(ME.get('job',null)===v){ toast('已經加入過了'); return; }
+  if(LIVE){ try{ await api('/words',{w:v}); }catch(e){ toast('送出失敗，請再試一次'); return; } }
+  else { const w=S.words||[]; const f=w.find(x=>x.w===v); if(f) f.n=(f.n||1)+1; else w.push({w:v,n:1}); S.words=w; LS.set('words',w); }
+  ME.set('job',v); $('#jobIn').value=''; toast('已加入行業雲'); sfx('ding'); refresh();
+});
+$('#jobPick').addEventListener('click',()=>{ const w=(S.words||[]); if(!w.length){ toast('還沒有人加入行業'); return; } const v=w[Math.floor(Math.random()*w.length)].w; highlightJob(v); sfx('win'); });
+
+/* ---------- 導師轉椅 ---------- */
+const MN=ME.get('mentors',['導師 A','導師 B','導師 C']);
+$('#chairs').innerHTML=[0,1,2].map(i=>`<div><button class="chair" type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(MN[i])} 轉身"><div class="chair-in"><div class="side back"><b>背對中</b><span style="color:#FFD9D1;font-size:20px">聽到好句子就轉身</span></div><div class="side front"><b>我轉身了！</b><span>這一句有底氣</span></div></div></button><span class="nm"><input value="${esc(MN[i])}" aria-label="導師名字" data-i="${i}"></span></div>`).join('');
+$('#chairs').addEventListener('click',e=>{ const c=e.target.closest('.chair'); if(!c) return; const on=!c.classList.contains('on'); c.classList.toggle('on',on); c.setAttribute('aria-pressed',on); if(on){ sfx('boom'); confetti(); } const n=$$('.chair.on').length; $('#chairMsg').textContent= n? `${n} 位導師轉身` : ''; });
+$('#chairs').addEventListener('change',e=>{ if(e.target.tagName!=='INPUT') return; MN[e.target.dataset.i]=e.target.value; ME.set('mentors',MN); });
+$('#chairReset').addEventListener('click',()=>{ $$('.chair').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false');}); $$('.criteria input').forEach(i=>i.checked=false); $('#chairMsg').textContent=''; });
+
+/* ---------- 回訪模擬 ---------- */
+$('#callSteps').innerHTML=CALL.map((c,i)=>`<div class="cstep" data-i="${i}"><b>${c.b}</b><q>${c.q}</q></div>`).join('');
+let cT=0, cInt=null, cSpeed=1;
+function callRender(){ $('#callClock').textContent=`${Math.floor(cT/60)}:${String(Math.floor(cT%60)).padStart(2,'0')}`; $('#callBar').style.width=(cT/180*100)+'%'; $$('.cstep').forEach((s,i)=>s.classList.toggle('on',cT>=CALL[i].s&&cT<CALL[i].e)); }
+function callStop(){ clearInterval(cInt); cInt=null; $('#callPlay').textContent=cT>=180?'重新開始':'繼續通話'; }
+$('#callPlay').addEventListener('click',()=>{ if(cInt){ callStop(); return; } if(cT>=180) cT=0; $('#callPlay').textContent='暫停'; sfx('ding');
+  cInt=setInterval(()=>{ const prev=CALL.findIndex(c=>cT>=c.s&&cT<c.e); cT+=cSpeed*.25; if(cT>=180){ cT=180; callRender(); callStop(); sfx('win'); toast('3 分鐘到，謝謝對方的時間'); return; } const nx=CALL.findIndex(c=>cT>=c.s&&cT<c.e); if(nx!==prev) sfx('tick'); callRender(); },250); });
+$('#callFast').addEventListener('click',()=>{ cSpeed=cSpeed===1?10:1; $('#callFast').textContent=cSpeed===1?'快轉 ×10':'正常速度'; });
+callRender();
+$('#acc').innerHTML=OBJECTIONS6.map((o,i)=>`<details><summary>異議${'一二三四五六'[i]}：「${o.q}」</summary><div class="body">${o.a}</div></details>`).join('');
+
+/* ---------- 破解方案庫 ---------- */
+function objTitle(id){ const o=allObjs().find(o=>o.id===id); return o? o.t : (id||'其他'); }
+function renderSolSelects(){
+  const opts=allObjs().map(o=>`<option value="${o.id}">${esc(o.t)}</option>`).join('');
+  if(opts===renderSolSelects._k) return; renderSolSelects._k=opts;
+  const a=$('#solObj').value, b=$('#solFilter').value;
+  $('#solObj').innerHTML=opts+'<option value="other">其他／回訪經驗</option>'; if(a) $('#solObj').value=a;
+  $('#solFilter').innerHTML='<option value="">全部拒絕理由</option>'+opts+'<option value="other">其他／回訪經驗</option>'; if(b) $('#solFilter').value=b;
+}
+function renderSols(){
+  const liked=ME.get('liked',[]), q=$('#solSearch').value.trim(), f=$('#solFilter').value;
+  const real=(S.skills||[]).filter(s=>s&&s.how);
+  let list=real.concat(SEED_SOLS).filter(s=>(!f||s.name===f)&&(!q||[s.use,s.how,s.by,objTitle(s.name)].join(' ').includes(q)));
+  list.sort((a,b)=>(b.likes||0)-(a.likes||0)||(b.ts||0)-(a.ts||0));
+  $('#solMeta').textContent=`現場已寫下 ${real.length} 個方法，另有 ${SEED_SOLS.length} 則教材範例。`;
+  $('#sols').innerHTML= list.length? list.map(s=>`<article class="sol"><div class="q">破解：${esc(objTitle(s.name))}</div>${s.use?`<p class="they">對方說：「${esc(s.use)}」</p>`:''}<p class="how">${esc(s.how)}</p><div class="ft"><span>${esc(s.by||'匿名夥伴')}</span>${s.seed?'<span class="chip">教材範例</span>':`<button class="like ${liked.includes(s.id)?'on':''}" type="button" data-id="${s.id}" aria-pressed="${liked.includes(s.id)}">好用 ${s.likes||0}</button>`}</div></article>`).join('') : '<div class="empty">這個條件下還沒有方法。你可以寫下第一個。</div>';
+}
+$('#solForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const how=$('#solHow').value.trim();
+  if(how.length<6){ $('#solErr').textContent='破解說法至少寫 6 個字，寫成可以直接講出口的一段話。'; $('#solHow').focus(); return; }
+  $('#solErr').textContent='';
+  const id=$('#solObj').value, o=allObjs().find(x=>x.id===id);
+  const s={id:uid(),name:id,kind:o?o.cat:'other',use:$('#solThey').value.trim(),how,by:$('#solBy').value.trim(),likes:0,ts:Date.now()};
+  if(LIVE){ try{ await api('/skills',s); }catch(err){ $('#solErr').textContent='送出失敗，你寫的內容還在，請再按一次。'; return; } }
+  S.skills=(S.skills||[]).concat(s); if(!LIVE) LS.set('skills',S.skills);
+  $('#solHow').value=''; $('#solThey').value=''; sfx('ding'); burst(); toast('已放進方案庫'); renderSols(); if(LIVE) refresh();
+});
+$('#sols').addEventListener('click',e=>{ const b=e.target.closest('.like'); if(!b) return; const id=b.dataset.id; let liked=ME.get('liked',[]); const on=liked.includes(id); liked= on? liked.filter(x=>x!==id): liked.concat(id); ME.set('liked',liked);
+  const s=(S.skills||[]).find(x=>x.id===id); if(s) s.likes=Math.max(0,(s.likes||0)+(on?-1:1));
+  if(LIVE) api('/skills/'+id+'/like',{delta:on?-1:1}).catch(()=>{}); else LS.set('skills',S.skills); if(!on) sfx('tick'); renderSols(); });
+$('#solSearch').addEventListener('input',renderSols); $('#solFilter').addEventListener('change',renderSols);
+
+/* ---------- 心得 ---------- */
+function ago(ts){ const s=(Date.now()-ts)/1000; if(s<60) return '剛剛'; if(s<3600) return Math.floor(s/60)+' 分鐘前'; if(s<86400) return Math.floor(s/3600)+' 小時前'; return Math.floor(s/86400)+' 天前'; }
+function renderEchoes(){ const e=(S.echoes||[]).slice().sort((a,b)=>b.ts-a.ts); $('#echoes').innerHTML= e.length? e.map(x=>`<div class="echo">${esc(x.body)}<small>${ago(x.ts)}</small></div>`).join('') : '<div class="empty">還沒有人貼上第一句。課程進行到一半時再回來，這裡會慢慢長滿。</div>'; }
+$('#echoAdd').addEventListener('click',async()=>{ const v=$('#echoIn').value.trim(); if(v.length<4){ $('#echoErr').textContent='寫 4 個字以上吧。'; return; } $('#echoErr').textContent='';
+  const x={id:uid(),body:v,ts:Date.now()}; if(LIVE){ try{ await api('/echoes',x); }catch(e){ $('#echoErr').textContent='送出失敗，請再試一次。'; return; } }
+  S.echoes=(S.echoes||[]).concat(x); if(!LIVE) LS.set('echoes',S.echoes); $('#echoIn').value=''; renderEchoes(); sfx('ding'); burst(); });
+$('#copyLink').addEventListener('click',()=>{ navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>toast('已複製連結'),()=>toast('請長按網址列複製')); });
+$('#qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data='+encodeURIComponent(location.href.split('#')[0]);
+$('#copyLyric').addEventListener('click',()=>{ const t=$('#lyric').innerText; navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('歌詞已複製'),()=>toast('複製失敗，請手動選取')); });
+
+/* ---------- 翻卡 ---------- */
+$$('.flip').forEach(f=>f.addEventListener('click',()=>{ const on=!f.classList.contains('on'); f.classList.toggle('on',on); f.setAttribute('aria-pressed',on); sfx('tick'); }));
+
+/* ---------- 流程表＋現在進行中 ---------- */
+function renderAgenda(){
+  const now=new Date(), isDay = now.getFullYear()===2026 && now.getMonth()===10 && now.getDate()===20, mins=now.getHours()*60+now.getMinutes();
+  const tm=AGENDA.map(a=>{ const [h,m]=a.t.split(':').map(Number); return h*60+m; });
+  let cur=-1; if(isDay){ for(let i=0;i<tm.length;i++) if(mins>=tm[i]) cur=i; if(mins>=17*60) cur=-2; }
+  $('#agenda').innerHTML=AGENDA.map((a,i)=>`<div class="ag ${i===cur?'now':''} ${(cur===-2||(cur>=0&&i<cur))?'done':''}"><time>${a.t}</time><div><h3>${a.h}<span class="nowtag">進行中</span></h3><p>${a.p}</p></div><a class="go" href="${a.a}">前往 →</a></div>`).join('');
+  $('#nowNote').textContent= isDay? (cur===-2?'今天的課程已結束，謝謝大家！':cur>=0?`現在：${AGENDA[cur].h}`:'13:00 準時開始') : '課程當天，進行中的環節會自動亮起。';
+}
+
+/* ---------- 共用 render ---------- */
+function renderLive(){ renderFilters(); renderObjs(); renderBoard($('#board'),$('#boardMeta')); renderBoard($('#projBoard'),$('#projMeta')); renderCause(); renderCloud(); renderSolSelects(); renderSols(); renderEchoes(); if(!spinning) drawWheel(); }
+
+/* ---------- 投影 ---------- */
+function openProj(){ renderBoard($('#projBoard'),$('#projMeta')); $('#ovProj').classList.add('show'); $('#projClose').focus(); }
+$('#projBtn').addEventListener('click',openProj); $('#dProj').addEventListener('click',openProj);
+$('#projClose').addEventListener('click',()=>$('#ovProj').classList.remove('show'));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.overlay').forEach(o=>o.classList.remove('show')); });
+
+/* ---------- 講師工具 ---------- */
+$('#dockBtn').addEventListener('click',()=>{ const o=!$('#dock').classList.contains('open'); $('#dock').classList.toggle('open',o); $('#dockBtn').setAttribute('aria-expanded',o); });
+$('#dFull').addEventListener('click',()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); });
+
+/* ---------- ⑤ 簡報筆模式 ---------- */
+let stage=true;
+$('#dStage').addEventListener('click',()=>{ stage=!stage; $('#dStage').textContent=`簡報模式：${stage?'開':'關'}（← → 換段）`; });
+document.addEventListener('keydown',e=>{
+  if(!stage||e.altKey||e.ctrlKey||e.metaKey) return; const tg=e.target.tagName; if(/INPUT|TEXTAREA|SELECT/.test(tg)||e.target.isContentEditable) return;
+  if($('.overlay.show')) return;
+  const next=['PageDown','ArrowRight'].includes(e.key), prev=['PageUp','ArrowLeft'].includes(e.key); if(!next&&!prev) return;
+  e.preventDefault(); const secs=[document.querySelector('.hero'),...$$('section.sec')]; const y=scrollY+80;
+  let i=secs.findIndex((s,idx)=>{ const n=secs[idx+1]; return !n || n.offsetTop>y; });
+  i=Math.max(0,Math.min(secs.length-1,i+(next?1:-1))); smoothTo(secs[i].offsetTop-(i?66:0));
+});
+function smoothTo(y){ if(RM){ scrollTo(0,y); return; } const s=scrollY, d=y-s, dur=Math.min(1600,Math.max(600,Math.abs(d)*.6)), t0=performance.now(); document.documentElement.style.scrollBehavior='auto';
+  (function f(t){ const k=Math.min(1,(t-t0)/dur), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; scrollTo(0,s+d*e); if(k<1) requestAnimationFrame(f); else document.documentElement.style.scrollBehavior=''; })(t0); }
+
+/* ---------- ⑲ 段落圓點＋頂部導覽高亮 ---------- */
+const DOTSECS=$$('section[data-dot]').filter(s=>['belief','court','wheel-sec','roles','callback','bank'].includes(s.id));
+$('#dots').innerHTML=DOTSECS.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.dot}"><span>${s.dataset.dot}</span></a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ const id=en.target.id; $$('#dots a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id)); $$('.topnav a').forEach(a=>{ const on=a.getAttribute('href')==='#'+id; a.classList.toggle('on',on); if(on) a.scrollIntoView({block:'nearest',inline:'center'}); }); } }),{rootMargin:'-45% 0px -50% 0px'});
+$$('section.sec').forEach(s=>io.observe(s));
+
+/* ---------- ⑨ 滾輪數字 ---------- */
+$$('[data-roll]').forEach(el=>{ const v=el.dataset.roll; el.querySelector('.rv')&&el.querySelector('.rv').remove(); const suf=el.innerHTML; el.innerHTML=[...v].map(d=>`<span class="roll" aria-hidden="true"><span style="transform:translateY(-${RM?d:0}em)">${'0123456789'.split('').map(n=>`<i>${n}</i>`).join('')}</span></span>`).join('')+suf+`<span class="skip" style="position:absolute;left:-9999px">${v}</span>`; el.dataset.val=v; });
+const rio=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; const els=$$('[data-roll]'); els.forEach((el,j)=>{ [...el.querySelectorAll('.roll > span')].forEach((s,i)=>setTimeout(()=>s.style.transform=`translateY(-${el.dataset.val[i]}em)`, j*70+i*45)); }); rio.disconnect(); }),{threshold:0});
+rio.observe($('.stats'));
+
+/* ---------- ⑪ 文字升起（門檻 0；不支援就直接顯示） ---------- */
+if(!RM && 'IntersectionObserver' in window){ document.documentElement.classList.add('fx');
+  const tio=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('up'); tio.unobserve(en.target); } }),{threshold:0});
+  $$('.rise').forEach(r=>tio.observe(r)); setTimeout(()=>$$('.rise').forEach(r=>r.classList.add('up')),4000); }
+
+/* ---------- ㉑ 中文標題不留孤字 ---------- */
+$$('h1,h2,.sec-intro,.face h3,.ag h3').forEach(el=>{ if(el.children.length&&!el.matches('h1')) return; const walk=el.lastChild; if(!walk||walk.nodeType!==3) return; const t=walk.textContent; if(t.trim().length<8) return; const n=/[，。！？、）」]$/.test(t.trim())?5:4; const tt=t.replace(/\s+$/,''); const head=tt.slice(0,-n), tail=tt.slice(-n); walk.textContent=head; const sp=document.createElement('span'); sp.className='nobr'; sp.textContent=tail; el.appendChild(sp); });
+
+/* ---------- 音效（Web Audio） ---------- */
+let AC=null, SND=ME.get('snd',true);
+function sfx(kind){ if(!SND) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(); o.connect(g); g.connect(AC.destination);
+  const P={tick:[1400,.03,'square',.05],ding:[880,.35,'sine',.18],buzz:[140,.4,'sawtooth',.12],boom:[90,.6,'sine',.5],win:[660,.6,'triangle',.2]}[kind]||[600,.1,'sine',.1];
+  o.type=P[2]; o.frequency.setValueAtTime(P[0],t); if(kind==='win'){ o.frequency.setValueAtTime(660,t); o.frequency.setValueAtTime(880,t+.15); o.frequency.setValueAtTime(1320,t+.3); } if(kind==='boom') o.frequency.exponentialRampToValueAtTime(40,t+.6);
+  g.gain.setValueAtTime(P[3],t); g.gain.exponentialRampToValueAtTime(.0001,t+P[1]); o.start(t); o.stop(t+P[1]+.02); }catch(e){} }
+function sndLabel(){ $('#sndBtn').textContent='音效：'+(SND?'開':'關'); $('#sndBtn').setAttribute('aria-pressed',SND); }
+$('#sndBtn').addEventListener('click',()=>{ SND=!SND; ME.set('snd',SND); sndLabel(); }); sndLabel();
+
+/* ---------- 彩帶 ---------- */
+const cf=$('#confetti'), cx=cf.getContext('2d'); let parts=[], cfRun=false;
+function sizeCf(){ cf.width=innerWidth; cf.height=innerHeight; } sizeCf(); addEventListener('resize',sizeCf);
+function confetti(n=140,ox,oy){ if(RM) return; const cols=['#E8452C','#FFC233','#1E8E6E','#3B4290','#FFF7E8']; for(let i=0;i<n;i++) parts.push({x:ox??innerWidth/2,y:oy??innerHeight/3,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,g:.42,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:140}); if(!cfRun){ cfRun=true; requestAnimationFrame(cfLoop); } }
+function burst(){ confetti(40, innerWidth/2, innerHeight-100); }
+function cfLoop(){ cx.clearRect(0,0,cf.width,cf.height); parts=parts.filter(p=>p.life>0&&p.y<cf.height+40); parts.forEach(p=>{ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.vx*=.99; p.r+=p.vr; p.life--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66); cx.restore(); }); if(parts.length) requestAnimationFrame(cfLoop); else { cfRun=false; cx.clearRect(0,0,cf.width,cf.height); } }
+
+/* ---------- ⑳ 頁首：拒絕字句 → 人脈星點連線 ---------- */
+(function(){
+  const c=$('#heroCanvas'), x=c.getContext('2d'), hero=c.parentElement; let W,H,dpr, stars=[], words=[], visible=true, mouse={x:-999,y:-999};
+  const WORDS=['太貴','太早','沒時間','不需要','我很忙','考慮看看','沒商機','怕被綁','聽說負評','起不來','問老婆','沒預算','達不到標準','以後再說'];
+  function size(){ dpr=Math.min(2,devicePixelRatio||1); W=hero.clientWidth; H=hero.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  function star(px,py){ return {x:px??Math.random()*W,y:py??Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.2+Math.random()*1.8,a:px?0:1}; }
+  size(); for(let i=0;i<46;i++) stars.push(star());
+  WORDS.forEach((w,i)=>words.push({t:w,x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.25,a:.0,ta:.32,s:20+Math.random()*14,dead:false}));
+  addEventListener('resize',()=>{ size(); });
+  new IntersectionObserver(es=>{ visible=es[0].isIntersecting; if(visible&&!RM) requestAnimationFrame(loop); }).observe(hero);
+  hero.addEventListener('pointermove',e=>{ const r=hero.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
+  let converted=0;
+  hero.addEventListener('click',e=>{ if(e.target.closest('a,button')) return; const r=hero.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+    const alive=words.filter(w=>!w.dead); if(!alive.length) return; alive.sort((a,b)=>Math.hypot(a.x-mx,a.y-my)-Math.hypot(b.x-mx,b.y-my));
+    const n=Math.max(1,Math.ceil(alive.length/3)); alive.slice(0,n).forEach(w=>{ w.dead=true; for(let k=0;k<5;k++) stars.push(star(w.x+(Math.random()-.5)*40,w.y+(Math.random()-.5)*20)); converted++; });
+    sfx('ding'); confetti(30,e.clientX,e.clientY);
+    $('#unleashHint').textContent = words.every(w=>w.dead)? '所有拒絕都變成了人脈。這就是超能力。' : `已把 ${converted} 句拒絕變成人脈，再點幾下。`;
+    if(RM) draw(); });
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(let i=0;i<stars.length;i++){ const a=stars[i]; for(let j=i+1;j<stars.length;j++){ const b=stars[j], d=Math.hypot(a.x-b.x,a.y-b.y); if(d<150){ x.strokeStyle=`rgba(255,194,51,${(1-d/150)*.35*Math.min(a.a,b.a)})`; x.lineWidth=1; x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke(); } } }
+    stars.forEach(s=>{ x.fillStyle=`rgba(255,226,163,${s.a})`; x.beginPath(); x.arc(s.x,s.y,s.r,0,Math.PI*2); x.fill(); });
+    x.textAlign='center'; x.textBaseline='middle';
+    words.forEach(w=>{ if(w.a<=0.01&&w.dead) return; x.font=`700 ${w.s}px "Noto Serif TC",serif`; x.fillStyle=`rgba(255,247,232,${w.a})`; x.fillText(w.t,w.x,w.y); });
+  }
+  function step(){
+    stars.forEach(s=>{ s.x+=s.vx; s.y+=s.vy; if(s.x<0||s.x>W) s.vx*=-1; if(s.y<0||s.y>H) s.vy*=-1; s.a=Math.min(1,s.a+.02);
+      const d=Math.hypot(s.x-mouse.x,s.y-mouse.y); if(d<120){ s.x+=(s.x-mouse.x)/d*.6; s.y+=(s.y-mouse.y)/d*.6; } });
+    words.forEach(w=>{ w.x+=w.vx; w.y+=w.vy; if(w.x<40||w.x>W-40) w.vx*=-1; if(w.y<30||w.y>H-30) w.vy*=-1; w.a+= ((w.dead?0:w.ta)-w.a)*.04; });
+  }
+  function loop(){ if(!visible) return; step(); draw(); requestAnimationFrame(loop); }
+  if(RM){ words.forEach(w=>w.a=w.ta); draw(); } else requestAnimationFrame(loop);
+})();
+
+/* ---------- 啟動 ---------- */
+renderAgenda(); setInterval(renderAgenda,60000);
+renderTeams(); $('#newCat').innerHTML=Object.keys(CATS).filter(k=>k!=='custom').map(k=>`<option value="${k}">${CATS[k]}</option>`).join('')+'<option value="custom">說不上來</option>';
+loadLocal(); renderLive();
+(async function(){
+  try{ const st=await api('/state?event='+EVENT_ID); if(st && typeof st==='object' && st.polls!==undefined){ LIVE=true; S=Object.assign({polls:{},options:[],echoes:[],skills:[],words:[]},st); } }catch(e){}
+  const tag=$('#modeTag');
+  if(LIVE){ tag.textContent='多人即時連線'; tag.classList.add('live'); syncMarks(); setInterval(refresh,4000); setInterval(syncMarks,30000); }
+  else { tag.textContent='本機示範模式'; tag.title='後端尚未開通，資料先存在這台瀏覽器'; if(bc) bc.onmessage=()=>{ loadLocal(); renderLive(); }; addEventListener('storage',()=>{ loadLocal(); renderLive(); }); }
+  renderLive();
+})();
+if(document.fonts) document.fonts.ready.then(()=>drawWheel());
+</script>
+<script src="/static/works-form.js" defer></script>
+</body>
+</html>
