@@ -652,15 +652,15 @@ footer a{color:var(--gold)}
     <div class="sec-head"><div class="sec-num">05</div><div class="sec-kicker">命運轉盤・小組協力</div><h2 class="rise">轉到哪一組，哪一組就上場。</h2></div>
     <p class="sec-intro">先抽題、再抽組。被抽中的小組有 90 秒回答，答完其他組可以補充，全場一起拼出最好的答案。答得好，加分還有獎品。</p>
     <div class="panel" id="groups" style="margin:0 0 28px">
-      <h3 style="margin:0 0 4px;font-size:30px;font-family:var(--serif)">先分組：掃碼進場，隨機分 8 組</h3>
-      <p class="note" style="margin:0 0 14px">手機掃右邊 QR、填名字、選「來賓」或「夥伴」。來賓固定放在最後一組（第 8 組，有人專門帶），夥伴隨機平均分到前面各組。分好之後，每個人的畫面會顯示「你在第幾組」。</p>
+      <h3 style="margin:0 0 4px;font-size:30px;font-family:var(--serif)">先分組：掃碼進場，隨機分 6 組</h3>
+      <p class="note" style="margin:0 0 14px">手機掃右邊 QR、填名字、選「來賓」或「夥伴」。來賓固定放在最後一組（第 6 組，有人專門帶），夥伴隨機平均分到前面各組。分好之後，每個人的畫面會顯示「你在第幾組」。</p>
       <div class="gp-grid">
         <div class="gp-qr"><img src="img/join-qr.png" alt="掃碼進場的 QR code" width="200" height="200"><b>手機掃我進場</b><button class="btn sm" id="joinBtn" type="button" style="margin-top:8px">我要簽到進場</button></div>
         <div>
           <div style="font-size:24px;font-weight:700" id="gpCount">連線中…</div>
           <div class="gp-roster" id="gpRoster"></div>
           <div class="gp-ctl" id="gpCtl" style="display:none">
-            <label>總組數（最後一組是來賓組）<input class="field" type="number" id="gpN" min="3" max="16" value="8"></label>
+            <label>總組數（最後一組是來賓組）<input class="field" type="number" id="gpN" min="3" max="16" value="6"></label>
             <button class="btn fire" id="gpShuffle" type="button">🎲 隨機分組</button>
             <button class="btn sm" id="gpProj" type="button">投影到大螢幕</button>
             <button class="btn sm" id="gpClear" type="button">清除分組</button>
@@ -694,7 +694,7 @@ footer a{color:var(--gold)}
           <span class="history" id="resHist"></span>
         </div>
         <div class="wopts">
-          <label>小組數 <input class="field" type="number" id="groupN" min="2" max="16" value="8"></label>
+          <label>小組數 <input class="field" type="number" id="groupN" min="2" max="16" value="6"></label>
           <label><input type="checkbox" id="noRepeat" style="width:24px;height:24px" checked> 抽過的不再出現</label>
           <button class="btn sm" id="resetWheel" type="button">重置轉盤</button>
           <button class="btn sm" id="sndBtn" type="button" aria-pressed="true">音效：開</button>
@@ -1097,7 +1097,7 @@ const AGENDA = [
  {t:'13:00',h:'開場：邀約是一種超能力',p:'創業三大剛需：客戶、人才、伯樂。分組、介紹評審。',a:'#needs'},
  {t:'13:20',h:'你的假設對了嗎？',p:'算命機、好消息壞消息天秤。我們是不是倒因為果？',a:'#belief'},
  {t:'13:50',h:'抗拒點審判庭：全場 +1',p:'勾選你遇過的拒絕，看全場最痛 Top 10，新增沒列到的。',a:'#court'},
- {t:'14:20',h:'掃碼進場分 8 組＋命運轉盤',p:'來賓一組、夥伴隨機分組；抽題、抽組，90 秒回答，其他組補充，積分競賽。',a:'#wheel-sec'},
+ {t:'14:20',h:'掃碼進場分 6 組＋命運轉盤',p:'來賓一組、夥伴隨機分組；抽題、抽組，90 秒回答，其他組補充，積分競賽。',a:'#wheel-sec'},
  {t:'15:00',h:'中場休息',p:'喝水、交換名片、寫下第一個破解方法。',a:'#bank'},
  {t:'15:10',h:'場景挑戰＋同業現身說法',p:'職業情境演練，轉盤抽出金質導師點評。',a:'#roles'},
  {t:'15:50',h:'邀約・諮詢・回訪',p:'諮詢示範，48 小時電話回訪 SOP，各分會經驗交流。',a:'#callback'},
@@ -1617,7 +1617,7 @@ $('#gpRoster').addEventListener('click',async e=>{
   try{ if(b.dataset.act==='del') await api('/checkin/remove',{id}); else await api('/checkin',{id,name:c.name,kind:c.kind==='guest'?'member':'guest'}); }catch(err){ toast('操作失敗'); } refresh();
 });
 $('#gpShuffle').addEventListener('click',async()=>{
-  const n=Math.max(3,Math.min(16,+$('#gpN').value||8)); if(S.groups&&!confirm('已經分過組了，要重新隨機分一次嗎？')) return;
+  const n=Math.max(3,Math.min(16,+$('#gpN').value||6)); if(S.groups&&!confirm('已經分過組了，要重新隨機分一次嗎？')) return;
   if(!(S.checkins||[]).length){ toast('還沒有人進場'); return; }
   try{ const r=await api('/groups/shuffle',{n}); S.groups=r.groups; sfx('win'); confetti(); toast(`已分成 ${n} 組`); }catch(e){ toast('分組失敗，請再試一次'); } refresh();
 });
