@@ -447,6 +447,13 @@ footer a{color:var(--gold)}
 @media(max-width:760px){.drills,.pod-list{grid-template-columns:1fr}.cf-sheet{padding:18px 16px;font-size:17px}.cf-blank{display:inline-block;max-width:100%;overflow:hidden;vertical-align:bottom;white-space:pre}}
 @media print{body.pf *{visibility:hidden!important}body.pf #consultSheet,body.pf #consultSheet *{visibility:visible!important}body.pf #consultSheet{position:absolute;left:0;top:0;width:100%;border:none;padding:12mm 14mm;font-size:13pt;line-height:1.9;max-width:none}}
 .dock-src{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dock-src button{padding:6px 8px;font-size:15px}.gift-ed{margin:0 0 10px}.gift-ed textarea{width:100%}
+.gal-main{position:relative;background:#000;border:3px solid var(--ink);border-radius:14px;overflow:hidden;aspect-ratio:16/10}
+.gal-main img{width:100%;height:100%;object-fit:contain;display:block}
+.gal-main .tag{position:absolute;left:12px;top:12px;background:var(--flame);color:#fff;font-weight:800;padding:4px 12px;border-radius:999px;font-size:16px}
+.gal-main .del{position:absolute;right:12px;top:12px}
+.gal-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px}
+.gal-thumbs img{height:64px;width:92px;object-fit:cover;border-radius:8px;border:3px solid transparent;cursor:pointer;flex:none}
+.gal-thumbs img.on{border-color:var(--flame)}
 .persona-pick{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .persona-pick .pp{text-align:center;padding:8px 6px;font-size:15px}
 @media(max-width:520px){.persona-pick{grid-template-columns:repeat(2,1fr)}}
@@ -914,6 +921,15 @@ footer a{color:var(--gold)}
         <div class="qr"><img id="qrImg" alt="這一頁的 QR 碼" width="150" height="150"><div><b>把這一頁帶走</b><p class="note" style="margin:4px 0 10px">掃描就能回來看方案庫。</p><button class="btn sm" id="copyLink" type="button">複製連結</button></div></div>
       </div>
       <div class="echoes" id="echoes"></div>
+    </div>
+    <div class="gallery" id="gallery" style="display:none">
+      <h3 style="margin:36px 0 10px;font-size:28px;font-family:var(--serif)">今天的大合照與課程花絮</h3>
+      <div class="gal-main" id="galMain"></div>
+      <div class="gal-thumbs" id="galThumbs"></div>
+    </div>
+    <div class="panel" id="galHost" style="display:none;margin-top:24px">
+      <b>主持端：上傳照片</b>
+      <div class="cf-tools" style="margin:10px 0 0"><label class="btn sm gold" style="cursor:pointer">📷 上傳大合照<input type="file" id="upGroup" accept="image/*" style="display:none"></label><label class="btn sm" style="cursor:pointer">🖼 上傳花絮（可多張）<input type="file" id="upMoment" accept="image/*" multiple style="display:none"></label><span class="note" id="upMsg"></span></div>
     </div>
     <div class="panel" style="margin-top:40px;text-align:center;background:var(--gold)">
       <p style="font-family:var(--serif);font-weight:900;font-size:clamp(30px,3.6vw,46px);margin:0;line-height:1.3">最後，全體上台，大合照。</p>
@@ -1434,6 +1450,27 @@ $('#solSearch').addEventListener('input',renderSols); $('#solFilter').addEventLi
 
 /* ---------- 心得 ---------- */
 function ago(ts){ const s=(Date.now()-ts)/1000; if(s<60) return '剛剛'; if(s<3600) return Math.floor(s/60)+' 分鐘前'; if(s<86400) return Math.floor(s/3600)+' 小時前'; return Math.floor(s/86400)+' 天前'; }
+const HK=(()=>{ try{ const m=location.search.match(/[?&]hk=([0-9a-f]{8,64})/); if(m) ME.set('hk',m[1]); }catch(e){} return ME.get('hk','')||''; })();
+let galI=0, galT=null;
+const photoUrl=id=>API_BASE+'/photos/'+id+'.jpg';
+function renderGallery(){
+  const ph=(S.photos||[]).slice().sort((a,b)=>(a.kind==='group'?0:1)-(b.kind==='group'?0:1)||b.ts-a.ts);
+  $('#gallery').style.display=ph.length?'block':'none'; $('#galHost').style.display=(HK&&LIVE)?'block':'none';
+  const key=ph.map(p=>p.id+p.kind).join(',');
+  if(key===renderGallery._k) return; renderGallery._k=key; if(galI>=ph.length) galI=0;
+  $('#galThumbs').innerHTML=ph.map((p,i)=>`<img src="${photoUrl(p.id)}" alt="照片 ${i+1}" loading="lazy" data-i="${i}">`).join('');
+  const show=i=>{ galI=i; const p=ph[i]; if(!p) return; $('#galMain').innerHTML=`<img src="${photoUrl(p.id)}" alt="${p.kind==='group'?'大合照':'課程花絮'}"><span class="tag">${p.kind==='group'?'大合照':'課程花絮'}</span>${HK?`<button class="btn sm del" type="button" data-del="${p.id}" data-kind="${p.kind}">${p.kind==='group'?'改成花絮':'設為大合照'}</button> `:''}`; $$('#galThumbs img').forEach((x,j)=>x.classList.toggle('on',j===i)); };
+  renderGallery._show=show; show(galI);
+  clearInterval(galT); if(ph.length>1&&!RM) galT=setInterval(()=>{ if(document.hidden) return; show((galI+1)%ph.length); },4500);
+}
+$('#galThumbs').addEventListener('click',e=>{ const i=e.target.dataset.i; if(i!==undefined&&renderGallery._show) renderGallery._show(+i); });
+$('#galMain').addEventListener('click',async e=>{ const b=e.target.closest('button[data-del]'); if(!b) return; try{ await fetch(API_BASE+'/photos/'+b.dataset.del+'/kind',{method:'POST',headers:{'Content-Type':'application/json','X-Host-Key':HK},body:JSON.stringify({kind:b.dataset.kind==='group'?'moment':'group'})}); renderGallery._k=''; refresh(); }catch(err){ toast('操作失敗'); } });
+async function upPhotos(files,kind){
+  const m=$('#upMsg'); let ok=0; for(const f of files){ m.textContent=`上傳中 ${ok+1}/${files.length}…`; const fd=new FormData(); fd.append('file',f); fd.append('kind',kind); fd.append('hk',HK);
+    try{ const r=await fetch(API_BASE+'/photos',{method:'POST',body:fd}); if(r.ok) ok++; else { m.textContent='上傳失敗（金鑰不對或圖片壞掉）'; return; } }catch(e){ m.textContent='上傳失敗，請檢查網路'; return; } }
+  m.textContent=`已上傳 ${ok} 張`; renderGallery._k=''; refresh(); }
+$('#upGroup').addEventListener('change',e=>{ if(e.target.files.length) upPhotos([e.target.files[0]],'group'); e.target.value=''; });
+$('#upMoment').addEventListener('change',e=>{ if(e.target.files.length) upPhotos([...e.target.files],'moment'); e.target.value=''; });
 function renderEchoes(){ const e=(S.echoes||[]).slice().sort((a,b)=>b.ts-a.ts); $('#echoes').innerHTML= e.length? e.map(x=>`<div class="echo">${esc(x.body)}<small>${ago(x.ts)}</small></div>`).join('') : '<div class="empty">還沒有人貼上第一句。課程進行到一半時再回來，這裡會慢慢長滿。</div>'; }
 $('#echoAdd').addEventListener('click',async()=>{ const v=$('#echoIn').value.trim(); if(v.length<4){ $('#echoErr').textContent='寫 4 個字以上吧。'; return; } $('#echoErr').textContent='';
   const x={id:uid(),body:v,ts:Date.now()}; if(LIVE){ try{ await api('/echoes',x); }catch(e){ $('#echoErr').textContent='送出失敗，請再試一次。'; return; } }
@@ -1455,7 +1492,7 @@ function renderAgenda(){
 }
 
 /* ---------- 共用 render ---------- */
-function renderLive(){ if(typeof syncMentors==='function') syncMentors(); renderFilters(); renderObjs(); renderBoard($('#board'),$('#boardMeta')); renderBoard($('#projBoard'),$('#projMeta')); renderCause(); renderCloud(); renderFortunePick(); renderGroups(); renderSolSelects(); renderSols(); renderEchoes(); if(!spinning) drawWheel(); }
+function renderLive(){ if(typeof syncMentors==='function') syncMentors(); renderFilters(); renderObjs(); renderBoard($('#board'),$('#boardMeta')); renderBoard($('#projBoard'),$('#projMeta')); renderCause(); renderCloud(); renderFortunePick(); renderGroups(); renderGallery(); renderSolSelects(); renderSols(); renderEchoes(); if(!spinning) drawWheel(); }
 
 /* ---------- 投影 ---------- */
 function openProj(){ renderBoard($('#projBoard'),$('#projMeta')); $('#ovProj').classList.add('show'); $('#projClose').focus(); }
