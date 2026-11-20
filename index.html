@@ -430,7 +430,10 @@ footer a{color:var(--gold)}
 .join-card h3{margin:0 0 6px;font-size:30px;font-family:var(--serif)}
 .join-kind{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .fjob{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.fjob input{flex:1;min-width:150px}
-.persona-pick{max-height:230px;overflow:auto}
+.persona-pick{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.persona-pick .pp{text-align:center;padding:8px 6px;font-size:15px}
+@media(max-width:520px){.persona-pick{grid-template-columns:repeat(2,1fr)}}
+.sc-end{margin:12px 0;padding:14px 16px;border-radius:14px;font-size:20px;font-weight:800;text-align:center}.sc-end.win{background:#FFF1B8;color:#7A4B00;border:2px solid #E5A800;animation:pulseWin 1s ease 3}.sc-end.bad{background:#F6DADA;color:#8A1F1F}.sc-end.mid{background:#E8ECF5;color:#2A3A66}@keyframes pulseWin{50%{transform:scale(1.04)}}
 @media (max-width:900px){.gp-grid{grid-template-columns:1fr}.gp-result{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.gp-result{grid-template-columns:1fr}}
 </style>
@@ -539,7 +542,8 @@ footer a{color:var(--gold)}
         </div>
       </div>
       <div>
-        <h3 style="margin:0;font-size:27px;font-family:var(--serif)">算命機：選一位你想邀約的人</h3>
+        <h3 style="margin:0;font-size:27px;font-family:var(--serif)">算命機：抽一位你想邀約的人</h3>
+        <div style="margin:10px 0 0"><button class="btn fire" id="fRand" type="button">🎲 隨機抽一個行業</button> <span class="note">或從下面 30 個專業挑一個（也能加自己的）</span></div>
         <div class="fjob"><input class="field" id="fJobIn" maxlength="12" placeholder="我的專業類別，加進來大家都選得到"><button class="btn gold sm" id="fJobAdd" type="button">加入行業</button></div>
         <p class="err" id="fJobErr" role="alert"></p>
         <div class="persona-pick" id="fortunePick" role="group" aria-label="選擇邀約對象"></div>
@@ -559,6 +563,7 @@ footer a{color:var(--gold)}
         <div class="sc-card" id="scCard"></div>
         <div class="sc-btns"><button class="btn gold" type="button" data-ans="good">好消息：在給予</button><button class="btn" type="button" data-ans="bad">壞消息：在索取</button></div>
         <div class="sc-fb" id="scFb" aria-live="polite"></div>
+        <div id="scEnd" aria-live="polite"></div>
         <div class="meter"><span>對方意願</span><div class="bar"><i class="g" id="willBar" style="width:50%"></i><b id="willTxt">50%</b></div></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn sm" id="scPrev" type="button">← 上一題</button><span class="note" id="scNo" style="margin:0">第 1 題</span><button class="btn sm" id="scNext" type="button">下一題 →</button></div>
       </div>
@@ -615,14 +620,14 @@ footer a{color:var(--gold)}
     <p class="sec-intro">先抽題、再抽組。被抽中的小組有 90 秒回答，答完其他組可以補充，全場一起拼出最好的答案。答得好，加分還有獎品。</p>
     <div class="panel" id="groups" style="margin:0 0 28px">
       <h3 style="margin:0 0 4px;font-size:30px;font-family:var(--serif)">先分組：掃碼進場，隨機分 8 組</h3>
-      <p class="note" style="margin:0 0 14px">手機掃右邊 QR、填名字、選「來賓」或「夥伴」。來賓固定一組（有人專門帶），夥伴隨機平均分到其他組。分好之後，每個人的畫面會顯示「你在第幾組」。</p>
+      <p class="note" style="margin:0 0 14px">手機掃右邊 QR、填名字、選「來賓」或「夥伴」。來賓固定放在最後一組（第 8 組，有人專門帶），夥伴隨機平均分到前面各組。分好之後，每個人的畫面會顯示「你在第幾組」。</p>
       <div class="gp-grid">
         <div class="gp-qr"><img src="img/join-qr.png" alt="掃碼進場的 QR code" width="200" height="200"><b>手機掃我進場</b><button class="btn sm" id="joinBtn" type="button" style="margin-top:8px">我要簽到進場</button></div>
         <div>
           <div style="font-size:24px;font-weight:700" id="gpCount">連線中…</div>
           <div class="gp-roster" id="gpRoster"></div>
           <div class="gp-ctl" id="gpCtl" style="display:none">
-            <label>總組數（含來賓組）<input class="field" type="number" id="gpN" min="3" max="16" value="8"></label>
+            <label>總組數（最後一組是來賓組）<input class="field" type="number" id="gpN" min="3" max="16" value="8"></label>
             <button class="btn fire" id="gpShuffle" type="button">🎲 隨機分組</button>
             <button class="btn sm" id="gpProj" type="button">投影到大螢幕</button>
             <button class="btn sm" id="gpClear" type="button">清除分組</button>
@@ -986,12 +991,8 @@ const OBJ = [
  {id:'o20',cat:'mind',t:'我考慮看看',say:'「好，我再想想。」',core:'真正的顧慮還沒說出口，是煙霧彈。',fix:'溫和好奇地問：「你最主要考慮的是哪一點？」找到真正的原因。',bel:'不猜，用問的。'}
 ];
 const CAUSES = [{k:'real',t:'對方真的拒絕我'},{k:'self',t:'我先替他算命回答'},{k:'busy',t:'自己太忙忘記'}];
-const FORTUNE = [
- {k:'d',n:'熬夜的設計師',th:['他每天畫圖到兩三點…','早上七點？他一定起不來。','算了，不要打擾他。'],truth:'對方：「其實我一直想認識統包和建商，只是沒人找我。哪一天？我調鬧鐘。」'},
- {k:'b',n:'很忙的老闆',th:['他生意做那麼大…','一定沒時間理我。','而且他什麼都不缺吧。'],truth:'對方：「我正在找接班舞台給我兒子，你說那裡有年輕的創業家？帶我去看看。」'},
- {k:'m',n:'二寶三寶媽媽',th:['她要送小孩上學…','早上一定走不開。','約她太為難了。'],truth:'對方：「每週兩小時就能取代晚上的應酬？那我更想去，晚上我才能陪孩子。」'},
- {k:'w',n:'木工師傅',th:['他案子接不完…','根本不需要客戶。','而且他不喜歡開會。'],truth:'對方：「案子是多，但付款都很慢。你說有兩千坪的廠房在找工班？我去。」'}
-];
+const PROS30 = ["國際智慧財產權", "鐵皮工程", "品牌規劃設計", "音樂餐廳", "企業法律顧問", "古典民族舞蹈", "珠飾批發", "網路行銷", "財富傳承", "命理堪輿", "花藝設計", "國產車銷售", "房屋仲介", "商務英漢口譯", "草本保健食品", "木工裝修", "地震險", "人壽傷殘保險", "髮型設計", "商空室內設計", "廣告媒體設計", "床墊工廠", "冷氣空調", "保險理賠", "藝術策展", "連鎖養生火鍋", "能量手工皂", "教育訓練", "客製化 App", "美容保養品"];
+const FORTUNE = PROS30.map((n,i)=>({k:'p'+i,n}));
 const SCALE = [
  {t:'「我這個月業績還差一點，拜託幫忙捧場一下。」',a:'bad',why:'焦點在自己。對方聽到的是：要花錢、要花時間。'},
  {t:'「我身邊有一位擁有兩千坪廠房的老闆，指名在找工程團隊，我第一個想到你。」',a:'good',why:'焦點在對方。這是送上門的商機。'},
@@ -1150,30 +1151,32 @@ $('#causePoll').addEventListener('click',async e=>{
 });
 
 /* ---------- 算命機 ---------- */
-const GEN_TH = j => [`他是做${j}的，一定很忙…`,`他的客戶應該已經很多了…`,`早上七點？做${j}的哪起得來。`,`他大概不缺人脈吧。`,`我開口，會不會打擾到他？`,`他應該不會想花錢來這種聚會。`,`上次問別人被拒絕，他大概也一樣。`,`他一定覺得我又要推銷了。`,`等他閒一點、我準備好再說吧。`,`算了，不要打擾他。`];
+const TH_POOL = j => [`他是做${j}的，一定很忙…`,`他的客戶應該已經很多了…`,`早上七點？做${j}的哪起得來。`,`他大概不缺人脈吧。`,`我開口，會不會打擾到他？`,`他應該不會想花錢來這種聚會。`,`上次問別人被拒絕，他大概也一樣。`,`他一定覺得我又要推銷了。`,`等他閒一點、我準備好再說吧。`,`做${j}的人通常很挑，不會想來吧。`,`他的生意都靠老客戶，應該不需要新朋友。`,`我跟他不熟，貿然邀約很奇怪。`,`他可能已經有固定的圈子了。`,`做${j}這行這麼競爭，他會不會防著我？`,`他如果問我『有什麼好處』，我答不出來。`];
+const pickRand=(a,n)=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b.slice(0,n); };
+const GEN_TH = j => pickRand(TH_POOL(j),9).concat(['算了，不要打擾他。']);
 const GEN_TRUTH = j => [`對方：「其實我一直想認識做${j}上下游的人，只是沒人找我。哪一天？我排時間。」`,`對方：「我正想擴大${j}這一塊的客源，你說那裡每週有幾十位老闆？帶我去看看。」`,`對方：「我以為你要找我幫忙，原來是要介紹人給我？那我當然想去。」`,`對方：「做${j}最怕沒人引薦，你願意第一個想到我，我很感動，什麼時候去？」`];
+function jobTruth(j){ const tr=GEN_TRUTH(j); return tr[Math.floor(Math.random()*tr.length)]; }
 function fortuneList(){
-  const base = FORTUNE.map(f=>({k:f.k,n:f.n,th:f.th.concat(GEN_TH(f.n).slice(3)).slice(0,10),truth:f.truth}));
-  const seen = new Set(base.map(f=>f.n)); const extra=[];
-  (S.words||[]).slice().sort((a,b)=>(b.n||1)-(a.n||1)).forEach(x=>{ if(!x.w||seen.has(x.w)||extra.length>=24) return; seen.add(x.w);
-    const tr=GEN_TRUTH(x.w); let hs=0; for(const ch of x.w) hs=(hs*31+ch.charCodeAt(0))>>>0;
-    extra.push({k:'w:'+x.w,n:x.w,th:GEN_TH(x.w),truth:tr[hs%tr.length]}); });
+  const base = FORTUNE.map(f=>({k:f.k,n:f.n})); const seen = new Set(base.map(f=>f.n)); const extra=[];
+  (S.words||[]).slice().sort((a,b)=>(b.n||1)-(a.n||1)).forEach(x=>{ if(!x.w||seen.has(x.w)||extra.length>=24) return; seen.add(x.w); extra.push({k:'w:'+x.w,n:x.w}); });
   return base.concat(extra);
 }
+function pickFortune(f){ fortune={k:f.k,n:f.n,th:GEN_TH(f.n),truth:jobTruth(f.n)};
+  $$('#fortunePick .pp').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===f.k));
+  fTimers.forEach(clearTimeout); fTimers=[];
+  $('#truth').className='reveal'; $('#callBtn').disabled=true;
+  $('#thoughts').innerHTML = `<p class="thought in" style="font-weight:700">邀約對象：做「${esc(f.n)}」的朋友</p>`+fortune.th.map(t=>`<p class="thought">${esc(t)}</p>`).join('');
+  $$('#thoughts .thought:not(.in)').forEach((p,i)=>fTimers.push(setTimeout(()=>{p.classList.add('in'); sfx('tick');}, RM?0:400+i*500)));
+  fTimers.push(setTimeout(()=>{$('#callBtn').disabled=false;}, RM?0:400+fortune.th.length*500)); }
 let fortune=null, fTimers=[];
 function renderFortunePick(){
   const l=fortuneList(), html=l.map(f=>`<button class="pp" type="button" data-k="${esc(f.k)}" aria-pressed="${!!fortune&&fortune.k===f.k}">${esc(f.n)}</button>`).join('');
   if(html===renderFortunePick._h) return; renderFortunePick._h=html; $('#fortunePick').innerHTML=html;
 }
 $('#fortunePick').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return; fortune=fortuneList().find(f=>f.k===b.dataset.k); if(!fortune) return;
-  $$('#fortunePick .pp').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  fTimers.forEach(clearTimeout); fTimers=[];
-  $('#truth').className='reveal'; $('#callBtn').disabled=true;
-  $('#thoughts').innerHTML = fortune.th.map(t=>`<p class="thought">${esc(t)}</p>`).join('');
-  $$('#thoughts .thought').forEach((p,i)=>fTimers.push(setTimeout(()=>{p.classList.add('in'); sfx('tick');}, RM?0:400+i*500)));
-  fTimers.push(setTimeout(()=>{$('#callBtn').disabled=false;}, RM?0:400+fortune.th.length*500));
+  const b=e.target.closest('button'); if(!b) return; const f=fortuneList().find(x=>x.k===b.dataset.k); if(f) pickFortune(f);
 });
+$('#fRand').addEventListener('click',()=>{ const l=fortuneList(); pickFortune(l[Math.floor(Math.random()*l.length)]); sfx('win'); });
 $('#callBtn').addEventListener('click',()=>{ if(!fortune) return; const t=$('#truth'); t.innerHTML=`${esc(fortune.truth)}<br><span style="font-weight:400">他根本還沒拒絕你。剛才那些，是你替他算的命。</span>`; t.className='reveal in'; sfx('ding'); });
 
 /* ---------- 天秤（11/20：8 題、可上一題；答對往好消息傾斜、答錯往壞消息） ---------- */
@@ -1188,6 +1191,9 @@ function scShow(){
   const c=SCALE[scI], a=scAns[scI]; $('#scCard').textContent=c.t; $('#scNo').textContent=`第 ${scI+1} / ${SCALE.length} 題`;
   $('#scPrev').disabled=scI===0; $('#scNext').disabled=scI===SCALE.length-1;
   $$('[data-ans]').forEach(b=>b.disabled=!!a);
+  const gd=scAns.filter(x=>x&&x.right).length, done=scAns.filter(Boolean).length===SCALE.length;
+  let end=''; if(done){ if(gd===SCALE.length) end='<div class="sc-end win">🎉 恭喜你，你的朋友跟客戶接到你的電話都會很期待！</div>'; else if(gd===0) end='<div class="sc-end bad">很有可能你的電話打過去，對方會不想接。</div>'; else end='<div class="sc-end mid">對方正在考慮要不要接你的電話。</div>'; if(gd===SCALE.length&&!scShow._w){ scShow._w=1; sfx('win'); confetti(); } }
+  $('#scEnd').innerHTML=end;
   $('#scFb').innerHTML=a?((a.right?'<b style="color:var(--mint)">答對了！</b> ':'<b style="color:var(--flame-d)">再想想：</b> ')+c.why):'';
   $('#receiver').className='receiver '+(a?(a.right?'gold':'red'):'');
   scTilt();
@@ -1276,10 +1282,10 @@ $('#t3').addEventListener('click',()=>startTimer(180));
 $('#tReset').addEventListener('click',()=>{ clearInterval(tInt); tLeft=90; showT(); });
 
 /* ---------- 積分 ---------- */
-function teamName(i){ const n=ME.get('teamnames',{}); return n[i]||(i===0?'第 1 組（來賓）':`第 ${i+1} 組`); }
+function teamName(i,tot){ const n=ME.get('teamnames',{}); return n[i]||(i===tot-1&&tot>=3?`第 ${i+1} 組（來賓）`:`第 ${i+1} 組`); }
 function renderTeams(){
   const n=Math.max(2,Math.min(16,+$('#groupN').value||6)), pts=ME.get('pts',{}); const max=Math.max(0,...Array.from({length:n},(_,i)=>pts[i]||0));
-  $('#teams').innerHTML=Array.from({length:n},(_,i)=>`<div class="team ${max>0&&(pts[i]||0)===max?'lead':''}" data-i="${i}"><input value="${esc(teamName(i))}" aria-label="組名"><div class="pts">${pts[i]||0}</div><div class="pb"><button type="button" data-d="3">+3</button><button type="button" data-d="1">+1</button><button type="button" data-d="-1">−1</button></div></div>`).join('');
+  $('#teams').innerHTML=Array.from({length:n},(_,i)=>`<div class="team ${max>0&&(pts[i]||0)===max?'lead':''}" data-i="${i}"><input value="${esc(teamName(i,n))}" aria-label="組名"><div class="pts">${pts[i]||0}</div><div class="pb"><button type="button" data-d="3">+3</button><button type="button" data-d="1">+1</button><button type="button" data-d="-1">−1</button></div></div>`).join('');
 }
 $('#teams').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=b.closest('.team').dataset.i, pts=ME.get('pts',{}); pts[i]=(pts[i]||0)+(+b.dataset.d); ME.set('pts',pts); sfx(+b.dataset.d>0?'ding':'tick'); renderTeams(); });
 $('#teams').addEventListener('change',e=>{ if(e.target.tagName!=='INPUT') return; const i=e.target.closest('.team').dataset.i, n=ME.get('teamnames',{}); n[i]=e.target.value.trim()||`第 ${+i+1} 組`; ME.set('teamnames',n); drawWheel(); });
@@ -1481,7 +1487,7 @@ function cfLoop(){ cx.clearRect(0,0,cf.width,cf.height); parts=parts.filter(p=>p
 
 /* ---------- 掃碼進場＋隨機分組（11/20） ---------- */
 const isHost=(()=>{ try{ if(/[?&]host=1/.test(location.search)) ME.set('host',1); }catch(e){} return !!ME.get('host',0); })();
-const gLabel=i=>i===0?'第 1 組':`第 ${i+1} 組`;
+const gLabel=i=>`第 ${i+1} 組`;
 function renderGroups(){
   const cs=S.checkins||[], g=S.groups, nameOf=Object.fromEntries(cs.map(c=>[c.id,c]));
   const ng=cs.filter(c=>c.kind==='guest').length;
@@ -1493,10 +1499,10 @@ function renderGroups(){
   if(g&&g.assign){
     const by={}; Object.entries(g.assign).forEach(([id,k])=>{ (by[k]=by[k]||[]).push(id); });
     for(let k=0;k<g.n;k++){ const ids=(by[k]||[]).filter(id=>nameOf[id]);
-      html+=`<div class="gp-card ${k===0?'guest':''} ${g.assign[me]===k?'mine':''}"><h4>${gLabel(k)}${k===0?' <small>來賓組・有人專門帶</small>':''} <small>${ids.length} 人</small></h4><ul>${ids.map(id=>`<li>${esc(nameOf[id].name)}</li>`).join('')||'<li style="opacity:.5">（空）</li>'}</ul></div>`; }
+      html+=`<div class="gp-card ${k===g.n-1?'guest':''} ${g.assign[me]===k?'mine':''}"><h4>${gLabel(k)}${k===g.n-1?' <small>來賓組・有人專門帶</small>':''} <small>${ids.length} 人</small></h4><ul>${ids.map(id=>`<li>${esc(nameOf[id].name)}</li>`).join('')||'<li style="opacity:.5">（空）</li>'}</ul></div>`; }
   }
   if(html!==renderGroups._h){ renderGroups._h=html; $('#gpResult').innerHTML=html; $('#gpProjBody').innerHTML=html; }
-  const mg=$('#myGrp'); if(g&&g.assign&&g.assign[me]!==undefined){ const k=g.assign[me]; mg.textContent=`你在第 ${k+1} 組${k===0?'（來賓組）':''}`; mg.classList.add('show'); } else mg.classList.remove('show');
+  const mg=$('#myGrp'); if(g&&g.assign&&g.assign[me]!==undefined){ const k=g.assign[me]; mg.textContent=`你在第 ${k+1} 組${k===g.n-1?'（來賓組）':''}`; mg.classList.add('show'); } else mg.classList.remove('show');
 }
 function openJoin(){ const c=ME.get('checkin',null); if(c) $('#joinName').value=c.name; $('#ovJoin').classList.add('show'); $('#joinName').focus(); }
 async function doJoin(kind){
