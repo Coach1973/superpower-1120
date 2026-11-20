@@ -446,6 +446,7 @@ footer a{color:var(--gold)}
 .pod-list b{font-size:19px;line-height:1.4}.pod-list a{white-space:nowrap}
 @media(max-width:760px){.drills,.pod-list{grid-template-columns:1fr}.cf-sheet{padding:18px 16px;font-size:17px}.cf-blank{display:inline-block;max-width:100%;overflow:hidden;vertical-align:bottom;white-space:pre}}
 @media print{body.pf *{visibility:hidden!important}body.pf #consultSheet,body.pf #consultSheet *{visibility:visible!important}body.pf #consultSheet{position:absolute;left:0;top:0;width:100%;border:none;padding:12mm 14mm;font-size:13pt;line-height:1.9;max-width:none}}
+.dock-src{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dock-src button{padding:6px 8px;font-size:15px}.gift-ed{margin:0 0 10px}.gift-ed textarea{width:100%}
 .persona-pick{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .persona-pick .pp{text-align:center;padding:8px 6px;font-size:15px}
 @media(max-width:520px){.persona-pick{grid-template-columns:repeat(2,1fr)}}
@@ -654,12 +655,14 @@ footer a{color:var(--gold)}
     </div>
     <div class="wheel-grid">
       <div>
+        <div class="gift-ed" id="giftEd" style="display:none"><label>小禮物清單（用逗號或換行分開，改完自動存）<textarea class="field" id="giftTx" rows="3"></textarea></label></div>
         <div class="src-tabs" id="srcTabs" role="group" aria-label="轉盤內容">
           <button type="button" data-src="groups" aria-pressed="true">抽小組</button>
           <button type="button" data-src="objs" aria-pressed="false">抽題目</button>
           <button type="button" data-src="roles" aria-pressed="false">抽場景</button>
           <button type="button" data-src="jobs" aria-pressed="false">抽現場行業</button>
           <button type="button" data-src="mentors" aria-pressed="false">抽點評導師</button>
+          <button type="button" data-src="gifts" aria-pressed="false">抽小禮物</button>
         </div>
         <div class="wheel-stage">
           <canvas id="wheel" width="1000" height="1000" aria-label="命運轉盤"></canvas>
@@ -687,10 +690,6 @@ footer a{color:var(--gold)}
           <button class="btn sm" id="tReset" type="button">歸零</button>
         </div>
       </div>
-    </div>
-    <div class="ext-links">
-      <a class="ext" href="https://event.bymyway.com/wheel" target="_blank" rel="noopener"><img src="img/g-super.webp" alt="" width="110" height="76"><div><b>教練抽獎轉盤系統 ↗</b><span>抽上台、抽獎品，另開視窗</span></div></a>
-      <a class="ext" href="https://event.bymyway.com/qr/wheel-print.html" target="_blank" rel="noopener"><img src="img/g-qr.webp" alt="" width="110" height="76"><div><b>掃 QR 玩抽獎 ↗</b><span>學員掃描就進轉盤介面</span></div></a>
     </div>
     <div class="score">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
@@ -941,8 +940,8 @@ footer a{color:var(--gold)}
 <div class="dock" id="dock">
   <div class="dock-panel" id="dockPanel">
     <b style="color:var(--gold)">講師工具</b>
-    <a href="https://event.bymyway.com/wheel" target="_blank" rel="noopener">抽獎轉盤系統 ↗</a>
-    <a href="https://event.bymyway.com/qr/wheel-print.html" target="_blank" rel="noopener">掃 QR 玩抽獎頁 ↗</a>
+    <button type="button" id="dWheel">🎡 命運轉盤（隨時開）</button>
+    <div class="dock-src" id="dockSrc"><button type="button" data-src="groups">抽小組</button><button type="button" data-src="objs">抽題目</button><button type="button" data-src="roles">抽場景</button><button type="button" data-src="jobs">抽行業</button><button type="button" data-src="mentors">抽導師</button><button type="button" data-src="gifts">抽小禮物</button></div>
     <button type="button" id="dProj">投影：抗拒點 Top 10</button>
     <button type="button" id="dStage">簡報模式：開（← → 換段）</button>
     <button type="button" id="dFull">全螢幕</button>
@@ -1261,14 +1260,17 @@ scShow();
 
 /* ---------- 轉盤 ---------- */
 const PAL=['#E8452C','#FFC233','#1B1F3B','#FFF7E8','#1E8E6E','#F59A7E','#3B4290','#FFE3A3'];
-let wsrc='groups', wAngle=0, spinning=false, used={groups:[],objs:[],roles:[],jobs:[],mentors:[]}, hist=[];
+let wsrc='groups', wAngle=0, spinning=false, used={groups:[],objs:[],roles:[],jobs:[],mentors:[],gifts:[]}, hist=[];
 function wItems(){
   if(wsrc==='groups'){ const n=Math.max(2,Math.min(16,+$('#groupN').value||6)); return Array.from({length:n},(_,i)=>teamName(i)); }
   if(wsrc==='objs'){ const v=(S.polls.obj)||{}; return allObjs().sort((a,b)=>(v[b.id]||0)-(v[a.id]||0)).slice(0,16).map(o=>o.t); }
   if(wsrc==='mentors') return MN.map((n,i)=>(n||'').trim()||`導師 ${i+1}`);
   if(wsrc==='roles') return ROLES.map(r=>r.r);
+  if(wsrc==='gifts') return giftList();
   const w=(S.words||[]).map(x=>x.w); return w.length? w.slice(0,24) : ['（先請大家加入行業）'];
 }
+const GIFT_DEF=['小禮物 1','小禮物 2','小禮物 3','小禮物 4','小禮物 5','小禮物 6','小禮物 7','小禮物 8'];
+function giftList(){ const g=(ME.get('gifts',null)||GIFT_DEF).map(x=>String(x).trim()).filter(Boolean); return g.length?g:GIFT_DEF; }
 function wList(){ const all=wItems(); if(!$('#noRepeat').checked) return all; const l=all.filter(x=>!used[wsrc].includes(x)); return l.length? l : all; }
 function drawWheel(){
   const c=$('#wheel'), x=c.getContext('2d'), items=wList(), n=items.length, R=480, cx=500, cy=500;
@@ -1306,23 +1308,28 @@ function spin(){
 }
 function done(v){
   if($('#noRepeat').checked) used[wsrc].push(v);
-  const lbl={groups:'上場的是',objs:'這一題',roles:'挑戰場景',jobs:'現場行業',mentors:'點評的導師是'}[wsrc];
+  const lbl={groups:'上場的是',objs:'這一題',roles:'挑戰場景',jobs:'現場行業',mentors:'點評的導師是',gifts:'恭喜抽中小禮物'}[wsrc];
   hist.unshift(v); $('#resLbl').textContent=lbl; $('#resVal').textContent=v; $('#resHist').textContent='抽過：'+hist.slice(0,8).join('、');
   let sub='';
   if(wsrc==='objs'){ const o=allObjs().find(o=>o.t===v); sub = o&&o.say? o.say : '對方這樣說，你怎麼接？'; }
   if(wsrc==='groups') sub='90 秒回答，其他組準備補充。';
   if(wsrc==='roles'){ const r=ROLES.find(r=>r.r===v); const m=mName(Math.floor(Math.random()*8)); sub=(r?r.line:'')+`　點評老師：${m}`; highlightRole(v); highlightMentor(m); }
   if(wsrc==='jobs'){ sub='同業現身說法：你為什麼願意來？'; highlightJob(v); }
+  if(wsrc==='gifts') sub='請上台領取小禮物！';
   if(wsrc==='mentors'){ sub='請這位導師上台，針對剛才的演練點評。'; highlightMentor(v); }
   $('#ovLbl').textContent=lbl; $('#ovVal').textContent=v; $('#ovSub').textContent=sub;
   $('#ovResult').classList.add('show'); $('#ovClose').focus(); sfx('win'); confetti();
   drawWheel();
 }
 $('#spinBtn').addEventListener('click',spin);
-$('#srcTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||spinning) return; wsrc=b.dataset.src; $$('#srcTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawWheel(); });
+function setSrc(k){ wsrc=k; $$('#srcTabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.src===k)); $('#giftEd').style.display=k==='gifts'?'block':'none'; if(k==='gifts') $('#giftTx').value=giftList().join('\n'); drawWheel(); }
+$('#srcTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||spinning) return; setSrc(b.dataset.src); });
+$('#giftTx').addEventListener('input',e=>{ const g=e.target.value.split(/[,，\n]/).map(x=>x.trim()).filter(Boolean); ME.set('gifts',g.length?g:null); used.gifts=[]; if(wsrc==='gifts') drawWheel(); });
+$('#dWheel').addEventListener('click',()=>{ $('#dock').classList.remove('open'); document.getElementById('wheel-sec').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); });
+$('#dockSrc').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||spinning) return; setSrc(b.dataset.src); document.getElementById('wheel-sec').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); });
 $('#groupN').addEventListener('change',()=>{ renderTeams(); drawWheel(); });
 $('#noRepeat').addEventListener('change',drawWheel);
-$('#resetWheel').addEventListener('click',()=>{ used={groups:[],objs:[],roles:[],jobs:[],mentors:[]}; hist=[]; $('#resHist').textContent=''; drawWheel(); toast('轉盤已重置'); });
+$('#resetWheel').addEventListener('click',()=>{ used={groups:[],objs:[],roles:[],jobs:[],mentors:[],gifts:[]}; hist=[]; $('#resHist').textContent=''; drawWheel(); toast('轉盤已重置'); });
 $('#ovClose').addEventListener('click',()=>$('#ovResult').classList.remove('show'));
 $('#ovTimer').addEventListener('click',()=>{ $('#ovResult').classList.remove('show'); startTimer(90); document.getElementById('wheel-sec').scrollIntoView({behavior:RM?'auto':'smooth'}); });
 
