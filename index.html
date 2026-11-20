@@ -652,15 +652,16 @@ footer a{color:var(--gold)}
     <div class="sec-head"><div class="sec-num">05</div><div class="sec-kicker">命運轉盤・小組協力</div><h2 class="rise">轉到哪一組，哪一組就上場。</h2></div>
     <p class="sec-intro">先抽題、再抽組。被抽中的小組有 90 秒回答，答完其他組可以補充，全場一起拼出最好的答案。答得好，加分還有獎品。</p>
     <div class="panel" id="groups" style="margin:0 0 28px">
-      <h3 style="margin:0 0 4px;font-size:30px;font-family:var(--serif)">先分組：掃碼進場，隨機分 6 組</h3>
-      <p class="note" style="margin:0 0 14px">手機掃右邊 QR、填名字、選「來賓」或「夥伴」。來賓固定放在最後一組（第 6 組，有人專門帶），夥伴隨機平均分到前面各組。分好之後，每個人的畫面會顯示「你在第幾組」。</p>
+      <h3 style="margin:0 0 4px;font-size:30px;font-family:var(--serif)" id="gpHead">先分組：掃碼進場，隨機分 6 組</h3>
+      <p class="note" style="margin:0 0 14px">手機掃右邊 QR、填名字、選「來賓」或「夥伴」。來賓固定放在最後一組（有人專門帶），夥伴隨機平均分到前面各組。分好之後，每個人的畫面會顯示「你在第幾組」。</p>
       <div class="gp-grid">
         <div class="gp-qr"><img src="img/join-qr.png" alt="掃碼進場的 QR code" width="200" height="200"><b>手機掃我進場</b><button class="btn sm" id="joinBtn" type="button" style="margin-top:8px">我要簽到進場</button></div>
         <div>
           <div style="font-size:24px;font-weight:700" id="gpCount">連線中…</div>
           <div class="gp-roster" id="gpRoster"></div>
           <div class="gp-ctl" id="gpCtl" style="display:none">
-            <label>總組數（最後一組是來賓組）<input class="field" type="number" id="gpN" min="3" max="16" value="6"></label>
+            <div class="gp-presets" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span>分幾組：</span><button class="btn sm" type="button" data-gpn="3">3 組</button><button class="btn sm" type="button" data-gpn="4">4 組</button><button class="btn sm" type="button" data-gpn="5">5 組</button><button class="btn sm on" type="button" data-gpn="6">6 組</button><button class="btn sm" type="button" data-gpn="7">7 組</button><button class="btn sm" type="button" data-gpn="8">8 組</button></div>
+            <label>或自己填（最後一組是來賓組）<input class="field" type="number" id="gpN" min="3" max="16" value="6"></label>
             <button class="btn fire" id="gpShuffle" type="button">🎲 隨機分組</button>
             <button class="btn sm" id="gpProj" type="button">投影到大螢幕</button>
             <button class="btn sm" id="gpClear" type="button">清除分組</button>
@@ -1616,6 +1617,9 @@ $('#gpRoster').addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b||!isHost) return; const id=b.closest('span').dataset.id, c=(S.checkins||[]).find(x=>x.id===id); if(!c) return;
   try{ if(b.dataset.act==='del') await api('/checkin/remove',{id}); else await api('/checkin',{id,name:c.name,kind:c.kind==='guest'?'member':'guest'}); }catch(err){ toast('操作失敗'); } refresh();
 });
+const setGpN=n=>{ $('#gpN').value=n; $('#gpHead').textContent=`先分組：掃碼進場，隨機分 ${n} 組`; document.querySelectorAll('[data-gpn]').forEach(b=>b.classList.toggle('on',+b.dataset.gpn===n)); };
+document.querySelectorAll('[data-gpn]').forEach(b=>b.addEventListener('click',()=>setGpN(+b.dataset.gpn)));
+$('#gpN').addEventListener('change',()=>setGpN(Math.max(3,Math.min(16,+$('#gpN').value||6))));
 $('#gpShuffle').addEventListener('click',async()=>{
   const n=Math.max(3,Math.min(16,+$('#gpN').value||6)); if(S.groups&&!confirm('已經分過組了，要重新隨機分一次嗎？')) return;
   if(!(S.checkins||[]).length){ toast('還沒有人進場'); return; }
