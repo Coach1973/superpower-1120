@@ -430,6 +430,22 @@ footer a{color:var(--gold)}
 .join-card h3{margin:0 0 6px;font-size:30px;font-family:var(--serif)}
 .join-kind{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .fjob{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.fjob input{flex:1;min-width:150px}
+
+/* 11/20 會後諮詢表、Podcast */
+.drills{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 18px}
+.drills>div{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:16px 18px}
+.drills h4{margin:4px 0 6px;font-size:23px}.drills p{margin:0;font-size:19px}
+.cf-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.cf-sheet{background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:28px 34px;max-width:820px;margin:0 auto;font-size:19px;line-height:2}
+.cf-title{text-align:center;font-size:26px;margin:0 0 4px}.cf-date{text-align:right;margin:0}.cf-intro{font-size:17px;line-height:1.9}
+.cf-list{padding-left:26px;margin:8px 0}.cf-list li{margin-bottom:6px}.cf-list label{margin-right:10px;white-space:nowrap}.cf-list input{width:18px;height:18px;vertical-align:-3px;margin-right:3px}
+.cf-lines span{display:block;border-bottom:1.5px solid #333;margin:4px 0 0 4px;height:34px}
+.cf-blank{text-decoration:underline}.cf-thanks{text-align:center;font-weight:800;margin:18px 0 4px}.cf-sign{text-align:right;margin:0}
+.podcasts-box{margin-top:30px}.pod-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pod-list li{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.pod-list b{font-size:19px;line-height:1.4}.pod-list a{white-space:nowrap}
+@media(max-width:760px){.drills,.pod-list{grid-template-columns:1fr}.cf-sheet{padding:18px 16px;font-size:17px}.cf-blank{display:inline-block;max-width:100%;overflow:hidden;vertical-align:bottom;white-space:pre}}
+@media print{body.pf *{visibility:hidden!important}body.pf #consultSheet,body.pf #consultSheet *{visibility:visible!important}body.pf #consultSheet{position:absolute;left:0;top:0;width:100%;border:none;padding:12mm 14mm;font-size:13pt;line-height:1.9;max-width:none}}
 .persona-pick{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .persona-pick .pp{text-align:center;padding:8px 6px;font-size:15px}
 @media(max-width:520px){.persona-pick{grid-template-columns:repeat(2,1fr)}}
@@ -737,8 +753,8 @@ footer a{color:var(--gold)}
       <label><input type="checkbox"> <span><b>真誠自然</b><br>像跟朋友聊天，不背稿</span></label>
       <label><input type="checkbox"> <span><b>態度和善</b><br>笑容與語氣讓人放鬆</span></label>
       <label><input type="checkbox"> <span><b>求才若渴</b><br>真心希望對方一起加入、一起成長</span></label>
-      <label><input type="checkbox"> <span><b>簡潔有力</b><br>三十秒內講完重點</span></label>
-      <label><input type="checkbox"> <span><b>眼神穩定</b><br>看著對方，站得穩</span></label>
+      <label><input type="checkbox"> <span><b>Q&amp;A 異議回答</b><br>面對來賓提問、異議的回答成熟度</span></label>
+      <label><input type="checkbox"> <span><b>對系統熟悉</b><br>對 BNI 系統與流程的綜合技巧</span></label>
     </div>
   </div>
 </section>
@@ -770,6 +786,35 @@ footer a{color:var(--gold)}
         <div class="tip"><b>失約來賓的名牌秘訣：</b>來賓臨時沒到，把當天印好的專屬名牌、桌牌拍照傳給他：「今天大家都在問你怎麼沒來，我幫你把位子保留到下週。」超出預期的用心，最容易化解尷尬。</div>
         <p class="note" style="margin-top:16px">各分會的回訪怎麼做？真誠回訪有效果的經驗，請寫進下面的破解方案庫。</p>
       </div>
+    </div>
+
+    <div class="consult" id="consult">
+      <h3 style="margin:34px 0 6px;font-size:30px;font-family:var(--serif)">會後諮詢表：兩個演練</h3>
+      <div class="drills">
+        <div><span class="st">演練一</span><h4>分組做會後諮詢</h4><p>一人當來賓填表、一人當諮詢人員。看對方在填表時你怎麼判斷？你會問他什麼問題？（尊重、不勉強、大氣）</p></div>
+        <div><span class="st">演練二</span><h4>沒勾選加入，做 48 小時回訪</h4><p>第 8 題沒有勾「是」，就進第三棒回訪。你會怎麼開口，問出他真正沒加入的原因？</p></div>
+      </div>
+      <div class="cf-tools"><button class="btn gold" id="cfPrint" type="button">🖨 列印這張表（現場模擬填寫）</button><button class="btn" id="cfClear" type="button">清除勾選</button><span class="note">可以直接在螢幕上勾，也可以印出來手寫。</span></div>
+<div class="cf-sheet" id="consultSheet">
+  <h3 class="cf-title">BNI <u>　　　　</u> 分會・來賓回饋分享表</h3>
+  <p class="cf-date">日期：<u>　　</u>年<u>　　</u>月<u>　　</u>日</p>
+  <p class="cf-intro">非常感謝您抽出時間填寫這份回饋分享表，您的寶貴意見與建議將成為本分會領導團隊作為開會會議流程持續改善之重要參考，對此我們深表謝意！期待您再次光臨成為我們的來賓。</p>
+  <ol class="cf-list">
+    <li>請問您是如何知道 BNI？　<label><input type="checkbox">朋友介紹</label> <label><input type="checkbox">報章雜誌</label> <label><input type="checkbox">網際網路</label> <label><input type="checkbox">其他</label></li>
+    <li>您對本分會印象最深刻的三件事情：<div class="cf-lines"><span>△</span><span>△</span><span>△</span></div></li>
+    <li>您是否有意願再次成為本分會的來賓？　<label><input type="checkbox">是</label> <label><input type="checkbox">否</label></li>
+    <li>您是否以前曾參與過類似 BNI 的商業活動？　<label><input type="checkbox">是</label> <label><input type="checkbox">否</label></li>
+    <li>若曾參與過類似的商業活動，BNI 與您所參與過的活動比較起來，BNI 較：　<label><input type="checkbox">好</label> <label><input type="checkbox">相同</label> <label><input type="checkbox">差</label></li>
+    <li>您覺得 BNI 對您而言，其價值為？　<label><input type="checkbox">有價值</label> <label><input type="checkbox">普通</label> <label><input type="checkbox">沒價值</label></li>
+    <li>您是否覺得加入 BNI 成為會員，是可以收到業務引薦的？　<label><input type="checkbox">是</label> <label><input type="checkbox">不確定</label> <label><input type="checkbox">否</label></li>
+    <li>您想加入 BNI 成為會員嗎？　<label><input type="checkbox">是</label> <label><input type="checkbox">否</label>（原因）<u class="cf-blank">　　　　　　　　　　</u></li>
+    <li>您的尊姓大名：<u class="cf-blank">　　　　　　　</u>　您的聯絡電話：<u class="cf-blank">　　　　　　　　　</u></li>
+    <li>您的主要業務是：<u class="cf-blank">　　　　　　　　　　　　　　</u></li>
+  </ol>
+  <p class="cf-thanks">感謝您今日的來訪，祝您生意興隆！</p>
+  <p class="cf-sign">諮詢人員：<u class="cf-blank">　　　　　　　　　</u></p>
+</div>
+
     </div>
   </div>
 </section>
@@ -845,6 +890,12 @@ footer a{color:var(--gold)}
       <a class="game" href="https://event.bymyway.com/curated/time-secret/" target="_blank" rel="noopener"><img src="img/g-time.webp" alt="時間的秘密互動工作坊首頁" loading="lazy" width="1000" height="625"><div><b>時間的秘密 ↗</b><span>時間無法管理，只能分配。破解「我沒空」的根。</span></div></a>
       <a class="game" href="https://event.bymyway.com/curated/a-to-b/" target="_blank" rel="noopener"><img src="img/g-atob.webp" alt="從A到B過橋任務首頁" loading="lazy" width="1000" height="625"><div><b>從 A 到 B：過橋任務 ↗</b><span>自己搭橋為什麼會垮？找到那座橋。</span></div></a>
       <a class="game" href="https://event.bymyway.com/curated/zaolin/" target="_blank" rel="noopener"><img src="img/g-zaolin.webp" alt="造林漫畫長篇首頁" loading="lazy" width="1000" height="625"><div><b>AI 自我對話漫畫：造林 ↗</b><span>十二章漫畫故事集，思考團隊的意義。</span></div></a>
+    </div>
+
+    <div class="podcasts-box" id="podcasts">
+      <h3 style="margin:0 0 4px;font-size:28px;font-family:var(--serif)">課前 Podcast：14 集，邊走邊聽</h3>
+      <p class="note" style="margin:0">這些是上課前先聽的教材，回家也能重複聽。點「聆聽」另開 SoundOn。音訊由 AI 整理教練經驗製作，非課程現場錄音。</p>
+      <ul class="pod-list"><li><b>1. 不懂銷售也出色完成工作</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/24d90a67-d774-4c26-a142-329f639edf3e" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：不懂銷售也出色完成工作（另開分頁）">聆聽 ↗</a></li><li><b>2. 有時候只是你想太多了</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/f12afd6d-1657-49b3-b74d-30f2f50ec645" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：有時候只是你想太多了（另開分頁）">聆聽 ↗</a></li><li><b>3. 不銷售反而容易成功</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/47a76b82-c57f-45bc-b2d1-8f425b34948f" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：不銷售反而容易成功（另開分頁）">聆聽 ↗</a></li><li><b>4. 找到真相最快的方式</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/bb93f552-1bed-4099-9be5-418f3238ee1c" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：找到真相最快的方式（另開分頁）">聆聽 ↗</a></li><li><b>5. 不銷而銷的最高境界</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/2971a303-d57a-4578-b097-3dffe6bd9377" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：不銷而銷的最高境界（另開分頁）">聆聽 ↗</a></li><li><b>6. 靠模仿進入頂級富豪俱樂部？靠譜嗎？</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/45b37cdb-d1bf-409d-adf5-bf2e6a9a63c5" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：靠模仿進入頂級富豪俱樂部？靠譜嗎？（另開分頁）">聆聽 ↗</a></li><li><b>7. 與客戶維持關係的秘訣</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/660c2010-e7d0-4f53-8582-e62231671505" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：與客戶維持關係的秘訣（另開分頁）">聆聽 ↗</a></li><li><b>8. 三個字「我很忙」不要輕易說出口，這句話的代價太大了！</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/75aafb88-5d69-42eb-a709-30f394a4fc9b" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：三個字「我很忙」不要輕易說出口，這句話的代價太大了！（另開分頁）">聆聽 ↗</a></li><li><b>9. 我沒有要賣你東西，也沒有要你加入，那你是來幹嘛的？</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/5fb54476-5111-475b-92ec-79b775322374" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：我沒有要賣你東西，也沒有要你加入，那你是來幹嘛的？（另開分頁）">聆聽 ↗</a></li><li><b>10. 你能鼓起勇氣提問：揭開客戶說「不」的真正原因嗎？</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/5449d561-03ed-4632-afb1-9bf24bbfbcc2" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：你能鼓起勇氣提問：揭開客戶說「不」的真正原因嗎？（另開分頁）">聆聽 ↗</a></li><li><b>11. 打造高效人脈的逆向手冊</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/1256deea-f1fc-49f1-83ec-23d048e0ca9f" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：打造高效人脈的逆向手冊（另開分頁）">聆聽 ↗</a></li><li><b>12. 您聽過孟嘗君食客三千的故事嗎？這裡提供另一個版本</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/ecf1b9ac-9be5-44e9-9cdf-a531d4dad897" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：您聽過孟嘗君食客三千的故事嗎？這裡提供另一個版本（另開分頁）">聆聽 ↗</a></li><li><b>13. 你知道經營事業最大的成本是什麼嗎？</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/58665a12-85b4-470a-85b1-eefd13ae5a8b" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：你知道經營事業最大的成本是什麼嗎？（另開分頁）">聆聽 ↗</a></li><li><b>14. 你聽過「不要最大」的人生哲學嗎？</b><a class="btn sm" href="https://player.soundon.fm/p/619e1f9f-5a32-4fab-bd91-65c980b7ae18/episodes/1546a155-d47d-4827-9b7a-e63b1c65aee8" target="_blank" rel="noopener" aria-label="前往 SoundOn 聆聽：你聽過「不要最大」的人生哲學嗎？（另開分頁）">聆聽 ↗</a></li></ul>
     </div>
   </div>
 </section>
@@ -1315,12 +1366,18 @@ $('#jobPick').addEventListener('click',()=>{ const w=(S.words||[]); if(!w.length
 
 /* ---------- 金質導師 8 位 ---------- */
 const MN=(()=>{ const s=ME.get('mentors8',null); const d=Array.from({length:8},(_,i)=>`導師 ${i+1}`); return Array.isArray(s)&&s.length===8? s : d; })();
-$('#mentors8').innerHTML=MN.map((n,i)=>`<div class="mcard" data-i="${i}"><span class="mno">${i+1}</span><span class="medal">金質獎章</span><span class="nm"><input value="${esc(n)}" aria-label="第 ${i+1} 位導師名字" data-i="${i}" maxlength="12"></span></div>`).join('');
+function drawMentors(){ $('#mentors8').innerHTML=MN.map((n,i)=>`<div class="mcard" data-i="${i}"><span class="mno">${i+1}</span><span class="medal">金質獎章</span><span class="nm"><input value="${esc(n)}" aria-label="第 ${i+1} 位導師名字" data-i="${i}" maxlength="12"></span></div>`).join(''); }
+drawMentors();
+function syncMentors(){ const m=S.mentors; if(!Array.isArray(m)||m.length!==8) return; if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#mentors8')) return;
+  if(m.join('|')===MN.join('|')) return; m.forEach((x,i)=>{ MN[i]=x; }); ME.set('mentors8',MN); drawMentors(); if(wsrc==='mentors') drawWheel(); }
 function mName(i){ return (MN[i]||'').trim()||`導師 ${+i+1}`; }
 function highlightMentor(v){ $$('.mcard').forEach(c=>c.classList.toggle('pick',!!v&&mName(c.dataset.i)===v)); $('#chairMsg').textContent=v?`現在由「${v}」點評`:''; }
 $('#mentors8').addEventListener('click',e=>{ if(e.target.tagName==='INPUT') return; const c=e.target.closest('.mcard'); if(!c) return; const on=!c.classList.contains('pick'); highlightMentor(on? mName(c.dataset.i) : ''); if(on) sfx('win'); });
-$('#mentors8').addEventListener('change',e=>{ if(e.target.tagName!=='INPUT') return; MN[e.target.dataset.i]=e.target.value; ME.set('mentors8',MN); if(wsrc==='mentors') drawWheel(); });
+$('#mentors8').addEventListener('change',e=>{ if(e.target.tagName!=='INPUT') return; MN[e.target.dataset.i]=e.target.value; ME.set('mentors8',MN); if(wsrc==='mentors') drawWheel(); if(LIVE) api('/mentors',{names:MN}).then(()=>toast('導師名字已存到伺服器，全場都看得到')).catch(()=>toast('導師名字沒存成功，請再改一次')); });
 $('#mentorSpin').addEventListener('click',()=>{ if(spinning) return; wsrc='mentors'; $$('#srcTabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.src==='mentors')); drawWheel(); document.getElementById('wheel-sec').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); setTimeout(spin,RM?0:700); });
+$('#cfPrint').addEventListener('click',()=>{ document.body.classList.add('pf'); window.print(); });
+window.addEventListener('afterprint',()=>document.body.classList.remove('pf'));
+$('#cfClear').addEventListener('click',()=>$$('#consultSheet input').forEach(i=>i.checked=false));
 $('#criteriaReset').addEventListener('click',()=>{ $$('.criteria input').forEach(i=>i.checked=false); highlightMentor(''); });
 
 /* ---------- 回訪模擬 ---------- */
@@ -1389,7 +1446,7 @@ function renderAgenda(){
 }
 
 /* ---------- 共用 render ---------- */
-function renderLive(){ renderFilters(); renderObjs(); renderBoard($('#board'),$('#boardMeta')); renderBoard($('#projBoard'),$('#projMeta')); renderCause(); renderCloud(); renderFortunePick(); renderGroups(); renderSolSelects(); renderSols(); renderEchoes(); if(!spinning) drawWheel(); }
+function renderLive(){ if(typeof syncMentors==='function') syncMentors(); renderFilters(); renderObjs(); renderBoard($('#board'),$('#boardMeta')); renderBoard($('#projBoard'),$('#projMeta')); renderCause(); renderCloud(); renderFortunePick(); renderGroups(); renderSolSelects(); renderSols(); renderEchoes(); if(!spinning) drawWheel(); }
 
 /* ---------- 投影 ---------- */
 function openProj(){ renderBoard($('#projBoard'),$('#projMeta')); $('#ovProj').classList.add('show'); $('#projClose').focus(); }
